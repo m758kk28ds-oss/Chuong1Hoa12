@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm Lý Thuyết Ester - Lipit | Hóa Học 12</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons cho biểu tượng trực quan -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        success: {
+                            50: '#ecfdf5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        danger: {
+                            50: '#fef2f2',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Hiệu ứng chuyển động mượt mà */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.25s ease-out forwards;
+        }
+        /* Thanh cuộn tùy chỉnh */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- A. THANH ĐIỀU HƯỚNG (Navigation Bar) -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <button onclick="requestNavigation('home')" class="flex items-center gap-2.5 text-left group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                    <i class="ph-bold ph-flask text-xl"></i>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="font-bold text-slate-900 leading-tight">ChemQuiz 12</div>
+                    <div class="text-xs text-slate-500 font-medium">Ester – Lipit (Lý thuyết)</div>
+                </div>
+            </button>
+
+            <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto">
+                <button id="nav-home" onclick="requestNavigation('home')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                    <i class="ph ph-house"></i> <span class="hidden md:inline">Trang chủ</span>
+                </button>
+                <button id="nav-modes" onclick="requestNavigation('home', true)" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                    <i class="ph ph-squares-four"></i> <span class="hidden md:inline">Chọn chế độ</span>
+                </button>
+                <button id="nav-quiz" onclick="requestNavigation('quiz')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                    <i class="ph ph-pencil-line"></i> <span class="hidden md:inline">Làm bài</span>
+                </button>
+                <button id="nav-result" onclick="requestNavigation('result')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                    <i class="ph ph-chart-bar"></i> <span class="hidden md:inline">Kết quả</span>
+                </button>
+                <button id="nav-guide" onclick="openGuideModal()" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors flex items-center gap-1.5 whitespace-nowrap">
+                    <i class="ph ph-question"></i> <span class="hidden md:inline">Hướng dẫn</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- B. TRANG CHỦ (Home View) -->
+        <section id="view-home" class="space-y-8 animate-fade-in-up">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-700 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
+                <div class="absolute -left-10 -bottom-10 w-48 h-48 bg-purple-400/20 rounded-full blur-2xl"></div>
+                <div class="relative z-10 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-indigo-100 text-xs sm:text-sm font-medium mb-4">
+                        <i class="ph-fill ph-check-circle text-emerald-300"></i>
+                        Đã lọc bỏ toàn bộ câu tính toán • Chỉ giữ câu lý thuyết
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                        Ôn Tập Lý Thuyết Ester – Lipit
+                    </h1>
+                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed mb-6">
+                        Hệ thống trắc nghiệm trực tuyến bám sát 100% tài liệu nguồn <strong>300 câu trắc nghiệm lý thuyết Ester - Lipit (Hóa học 12)</strong>. Bao gồm đầy đủ đáp án gốc, giải thích chi tiết và 5 chế độ luyện tập độc lập giúp bạn làm chủ kiến thức.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="document.getElementById('modes-section').scrollIntoView({behavior:'smooth'})" class="px-6 py-3 bg-white text-indigo-700 font-bold rounded-xl shadow-lg hover:bg-indigo-50 transition-all flex items-center gap-2">
+                            <i class="ph-bold ph-play"></i> Bắt đầu làm bài
+                        </button>
+                        <div class="flex items-center gap-2 px-4 py-2.5 bg-white/10 rounded-xl text-sm font-medium">
+                        <i class="ph ph-database"></i> Tổng số: <span id="total-bank-count" class="font-bold text-white">120</span> câu lý thuyết (<span id="total-parts-count" class="font-bold text-white">3</span> phần)
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khu vực chọn chế độ làm bài -->
+            <div id="modes-section" class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Chọn chế độ làm bài</h2>
+                        <p class="text-sm text-slate-500">Mỗi chế độ hoạt động độc lập, không ảnh hưởng dữ liệu lẫn nhau.</p>
+                    </div>
+                    <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm text-sm font-medium text-slate-700">
+                        <input type="checkbox" id="toggle-shuffle-options" class="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500" checked>
+                        <span>Đảo thứ tự phương án A/B/C/D (Chế độ 1,2,3,5)</span>
+                    </label>
+                </div>
+
+                <!-- Grid các thẻ chế độ -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Chế độ 1 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl"><i class="ph-bold ph-exam"></i></span>
+                                <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">45 câu / phần</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-1.5">Chế độ 1: Thi trắc nghiệm</h3>
+                            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                                Trộn câu hỏi. Không hiện đáp án trong khi làm, cho phép đổi đáp án. Chỉ chấm điểm và xem bảng đáp án + lời giải sau khi nhấn <strong>Nộp bài</strong>.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                            <button onclick="startQuiz(1, 0)" class="py-2.5 px-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition-colors">Phần 1 (45 câu)</button>
+                            <button onclick="startQuiz(1, 1)" class="py-2.5 px-3 bg-blue-50 hover:bg-blue-100 text-blue-700 text-sm font-semibold rounded-xl transition-colors">Phần 2 (45 câu)</button>
+                            <button onclick="startQuiz(1, 2)" id="mode1-part3-btn" class="col-span-2 py-2 px-3 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-xl transition-colors">Phần 3 (câu còn lại)</button>
+                        </div>
+                    </div>
+
+                    <!-- Chế độ 2 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl"><i class="ph-bold ph-lightning"></i></span>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">45 câu / phần</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-1.5">Chế độ 2: Luyện tập toàn bộ</h3>
+                            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                                Trộn ngẫu nhiên câu hỏi. Kiểm tra đáp án <strong>ngay lập tức</strong> khi chọn, hiển thị giải thích chi tiết và khóa đáp án sau khi chọn.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                            <button onclick="startQuiz(2, 0)" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition-colors">Phần 1 (45 câu)</button>
+                            <button onclick="startQuiz(2, 1)" class="py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-sm font-semibold rounded-xl transition-colors">Phần 2 (45 câu)</button>
+                            <button onclick="startQuiz(2, 2)" id="mode2-part3-btn" class="col-span-2 py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-xl transition-colors">Phần 3 (câu còn lại)</button>
+                        </div>
+                    </div>
+
+                    <!-- Chế độ 3 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl"><i class="ph-bold ph-timer"></i></span>
+                                <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold">20 câu ngẫu nhiên</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-1.5">Chế độ 3: Luyện tập nhanh</h3>
+                            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                                Lấy ngẫu nhiên chính xác 20 câu không trùng lặp từ ngân hàng câu hỏi. Chấm điểm trên thang 20, hiển thị đáp án và lời giải ngay.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-slate-100">
+                            <button onclick="startQuiz(3, 0)" class="w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold rounded-xl transition-colors flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-shuffle"></i> Bắt đầu 20 câu
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chế độ 4 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl"><i class="ph-bold ph-book-open"></i></span>
+                                <span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-semibold">Giữ nguyên gốc</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-1.5">Chế độ 4: Theo thứ tự gốc</h3>
+                            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                                Bảo toàn tuyệt đối <strong>thứ tự câu hỏi và phương án A, B, C, D</strong> như tài liệu PDF gốc. Không trộn. Hiện đáp án và giải thích ngay khi chọn.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                            <button onclick="startQuiz(4, 0)" class="py-2.5 px-3 bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold rounded-xl transition-colors">Phần 1 (45 câu)</button>
+                            <button onclick="startQuiz(4, 1)" class="py-2.5 px-3 bg-purple-50 hover:bg-purple-100 text-purple-700 text-sm font-semibold rounded-xl transition-colors">Phần 2 (45 câu)</button>
+                            <button onclick="startQuiz(4, 2)" id="mode4-part3-btn" class="col-span-2 py-2 px-3 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-semibold rounded-xl transition-colors">Phần 3 (câu còn lại)</button>
+                        </div>
+                    </div>
+
+                    <!-- Chế độ 5 -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between md:col-span-2 lg:col-span-2 bg-gradient-to-br from-rose-50/50 to-white">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl"><i class="ph-bold ph-sparkle"></i></span>
+                                <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-semibold">30 câu • Phân bổ chủ đề</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-1.5">Chế độ 5: Luyện tập nhanh – Ngẫu nhiên 30 câu đa dạng</h3>
+                            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                                Chọn ngẫu nhiên đúng 30 câu <strong>phân bổ đồng đều giữa các chủ đề</strong> (Khái niệm & Danh pháp, Tính chất vật lí, Tính chất hóa học & Thủy phân, Lipit & Chất giặt rửa). Hệ thống tự động ghi nhớ các câu đã làm ở lượt trước để ưu tiên chọn câu mới, hạn chế trùng lặp tối đa.
+                            </p>
+                        </div>
+                        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <span id="mode5-history-info" class="text-xs text-slate-500 font-medium">Sẵn sàng tạo bộ 30 câu mới</span>
+                            <button onclick="startQuiz(5, 0)" class="py-2.5 px-6 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold rounded-xl transition-colors flex items-center justify-center gap-2 shadow-sm">
+                                <i class="ph-bold ph-arrows-clockwise"></i> Bắt đầu 30 câu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. KHU VỰC LÀM BÀI (Quiz View) -->
+        <section id="view-quiz" class="hidden space-y-5">
+            <!-- Thanh thông tin chế độ & tiến độ -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span id="quiz-mode-badge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider">Chế độ</span>
+                        <span id="quiz-progress-text" class="text-sm font-semibold text-slate-700">Câu 1 / 45</span>
+                    </div>
+                    <div class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium">
+                        <span class="text-emerald-600 flex items-center gap-1"><i class="ph-fill ph-check-circle"></i> Đã làm: <strong id="stat-answered">0</strong></span>
+                        <span class="text-slate-500 flex items-center gap-1"><i class="ph-fill ph-circle"></i> Chưa làm: <strong id="stat-unanswered">0</strong></span>
+                        <button onclick="toggleQuestionPalette()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors flex items-center gap-1.5">
+                            <i class="ph-bold ph-grid-four"></i> <span class="hidden sm:inline">Danh sách câu</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Progress Bar -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Cột chính: Câu hỏi & Đáp án -->
+                <div class="lg:col-span-8 space-y-5">
+                    <div id="question-card" class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-6 animate-fade-in-up">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-500">
+                                <span id="question-topic-badge" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600">Chủ đề</span>
+                                <span id="question-source-ref">Nguồn: Câu 1 gốc</span>
+                            </div>
+                            <h2 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+                                Nội dung câu hỏi sẽ hiển thị tại đây...
+                            </h2>
+                        </div>
+
+                        <!-- Danh sách 4 phương án -->
+                        <div id="options-container" class="space-y-3"></div>
+
+                        <!-- Khu vực Giải thích (Chỉ hiện khi đã trả lời ở Chế độ 2,3,4,5 hoặc đã Nộp bài ở Chế độ 1) -->
+                        <div id="explanation-box" class="hidden rounded-xl p-4 sm:p-5 border text-sm space-y-2 animate-fade-in-up">
+                            <div id="explanation-header" class="font-bold flex items-center gap-2 text-base"></div>
+                            <p id="explanation-text" class="text-slate-700 leading-relaxed"></p>
+                            <div id="option-explanations" class="pt-2 border-t border-slate-200/70 space-y-1 text-xs sm:text-sm text-slate-600"></div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh điều hướng câu hỏi -->
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <button id="btn-prev" onclick="prevQuestion()" class="px-5 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-2 shadow-sm">
+                            <i class="ph-bold ph-arrow-left"></i> Câu trước
+                        </button>
+
+                        <div class="flex items-center gap-2">
+                            <!-- Nút xem bảng đáp án (Chế độ 1 sau khi nộp) -->
+                            <button id="btn-view-sheet" onclick="openAnswerSheetModal()" class="hidden px-4 py-3 rounded-xl bg-indigo-50 text-indigo-700 font-semibold hover:bg-indigo-100 transition-colors flex items-center gap-2">
+                                <i class="ph-bold ph-table"></i> Xem bảng đáp án
+                            </button>
+                            <!-- Nút nộp bài (Chỉ dành cho Chế độ 1 khi chưa nộp) -->
+                            <button id="btn-submit-exam" onclick="confirmSubmitExam()" class="hidden px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors flex items-center gap-2 shadow-md">
+                                <i class="ph-bold ph-paper-plane-right"></i> Nộp bài
+                            </button>
+                            <!-- Nút hoàn thành / xem kết quả (Chế độ 2,3,4,5) -->
+                            <button id="btn-finish-practice" onclick="showResults()" class="hidden px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition-colors flex items-center gap-2 shadow-sm">
+                                <i class="ph-bold ph-flag-checkered"></i> Tổng kết
+                            </button>
+                        </div>
+
+                        <button id="btn-next" onclick="nextQuestion()" class="px-5 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-2 shadow-sm">
+                            Câu tiếp theo <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cột phụ: Bảng số thứ tự câu hỏi (Palette) -->
+                <aside id="question-palette-wrapper" class="lg:col-span-4 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-slate-900 text-sm">Bảng điều hướng câu hỏi</h3>
+                        <button onclick="toggleQuestionPalette()" class="lg:hidden text-slate-400 hover:text-slate-600"><i class="ph-bold ph-x"></i></button>
+                    </div>
+                    <div id="question-palette" class="grid grid-cols-6 sm:grid-cols-9 lg:grid-cols-6 gap-2 max-h-80 overflow-y-auto pr-1"></div>
+                    <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Chưa làm</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600"></span> Đang chọn / Đã làm</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Đúng</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Sai</div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- D. KHU VỰC KẾT QUẢ (Result View) -->
+        <section id="view-result" class="hidden space-y-6 animate-fade-in-up">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-6">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-3xl">
+                    <i class="ph-fill ph-trophy"></i>
+                </div>
+                <div>
+                    <p id="result-mode-name" class="text-sm font-semibold text-indigo-600 uppercase tracking-wider mb-1">Chế độ</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kết quả làm bài</h2>
+                </div>
+
+                <!-- Thống kê điểm -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                        <div class="text-xs font-medium text-slate-500 mb-1">Điểm số</div>
+                        <div id="res-score" class="text-2xl font-extrabold text-indigo-600">0/45</div>
+                    </div>
+                    <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100">
+                        <div class="text-xs font-medium text-emerald-700 mb-1">Số câu đúng</div>
+                        <div id="res-correct" class="text-2xl font-extrabold text-emerald-600">0</div>
+                    </div>
+                    <div class="bg-rose-50 rounded-2xl p-4 border border-rose-100">
+                        <div class="text-xs font-medium text-rose-700 mb-1">Số câu sai</div>
+                        <div id="res-wrong" class="text-2xl font-extrabold text-rose-600">0</div>
+                    </div>
+                    <div class="bg-amber-50 rounded-2xl p-4 border border-amber-100">
+                        <div class="text-xs font-medium text-amber-700 mb-1">Tỷ lệ đúng</div>
+                        <div id="res-accuracy" class="text-2xl font-extrabold text-amber-600">0%</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 text-sm text-slate-600">
+                    <span>Chưa trả lời: <strong id="res-unanswered" class="text-slate-900">0</strong></span>
+                    <span>•</span>
+                    <span>Quy đổi thang điểm 10: <strong id="res-scale10" class="text-indigo-700">0.0 / 10</strong></span>
+                </div>
+
+                <!-- Các nút hành động -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button onclick="reviewQuiz()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition-colors flex items-center gap-2 shadow-sm">
+                        <i class="ph-bold ph-eye"></i> Xem lại bài làm & giải thích
+                    </button>
+                    <button onclick="restartCurrentMode()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-colors flex items-center gap-2 shadow-sm">
+                        <i class="ph-bold ph-arrow-counter-clockwise"></i> Làm lại lượt mới
+                    </button>
+                    <button onclick="requestNavigation('home')" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition-colors flex items-center gap-2">
+                        <i class="ph-bold ph-house"></i> Về trang chủ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Danh sách chi tiết câu trả lời -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-bold text-slate-900 text-lg">Bảng tổng hợp đáp án</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                            <tr>
+                                <th class="py-3 px-4">Câu</th>
+                                <th class="py-3 px-4">Chủ đề</th>
+                                <th class="py-3 px-4">Bạn chọn</th>
+                                <th class="py-3 px-4">Đáp án đúng</th>
+                                <th class="py-3 px-4">Trạng thái</th>
+                                <th class="py-3 px-4 text-right">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="result-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500">
+            ChemQuiz 12 • Hệ thống ôn tập lý thuyết Ester – Lipit hoạt động độc lập trên trình duyệt. Dữ liệu trích xuất từ tài liệu PDF nguồn (90 câu lý thuyết, đã lọc bỏ câu tính toán).
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <!-- Modal Xác nhận (Dùng thay cho alert/confirm) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-fade-in-up">
+            <h3 id="confirm-modal-title" class="text-lg font-bold text-slate-900">Xác nhận</h3>
+            <p id="confirm-modal-body" class="text-sm text-slate-600 leading-relaxed"></p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Hủy</button>
+                <button id="confirm-modal-ok" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bảng tổng hợp đáp án (Cho Chế độ 1 sau khi nộp) -->
+    <div id="sheet-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl animate-fade-in-up">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-slate-900">Bảng tổng hợp đáp án</h3>
+                <button onclick="closeAnswerSheetModal()" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1">
+                <div id="sheet-modal-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5"></div>
+            </div>
+            <div class="p-4 border-t border-slate-100 flex justify-end">
+                <button onclick="closeAnswerSheetModal()" class="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hướng dẫn sử dụng -->
+    <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-fade-in-up max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2"><i class="ph-bold ph-info text-indigo-600"></i> Hướng dẫn sử dụng</h3>
+                <button onclick="closeGuideModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+                <p><strong>Chế độ 1 (Thi trắc nghiệm):</strong> Chia 2 phần (45 câu/phần). Chọn đáp án không hiện kết quả ngay, có thể đổi ý. Khi nhấn Nộp bài mới khóa đáp án, chấm điểm và xem lời giải.</p>
+                <p><strong>Chế độ 2 (Luyện tập toàn bộ):</strong> Chia 2 phần (45 câu/phần). Trộn ngẫu nhiên câu hỏi. Kiểm tra đúng/sai, hiện giải thích ngay và khóa đáp án sau khi chọn.</p>
+                <p><strong>Chế độ 3 (Luyện tập nhanh 20 câu):</strong> Chọn ngẫu nhiên 20 câu không trùng lặp. Chấm trên thang 20, phản hồi ngay lập tức.</p>
+                <p><strong>Chế độ 4 (Theo thứ tự gốc):</strong> Giữ nguyên tuyệt đối thứ tự câu hỏi và phương án A/B/C/D như tài liệu PDF gốc. Không trộn.</p>
+                <p><strong>Chế độ 5 (Ngẫu nhiên 30 câu đa dạng):</strong> Phân bổ đồng đều giữa các chủ đề và ghi nhớ câu đã làm ở lượt gần nhất để hạn chế lặp lại.</p>
+            </div>
+            <div class="flex justify-end pt-2">
+                <button onclick="closeGuideModal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Đã hiểu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT XỬ LÝ TOÀN BỘ LOGIC -->
+    <script>
+        /* =====================================================================
+         * 1. NGÂN HÀNG 90 CÂU HỎI LÝ THUYẾT (ĐÃ LỌC BỎ TOÀN BỘ CÂU TÍNH TOÁN)
+         * Trích xuất trực tiếp từ 300 câu trắc nghiệm Ester - Lipit (Hóa 12)
+         * Đáp án đối chiếu chính xác với Bảng đáp án trang 38-39.
+         * ===================================================================== */
+        const QUESTION_BANK = [
+            // --- PHẦN 1: 45 CÂU ĐẦU ---
+            {
+                id: 1, originalIndex: 0, topic: "Khái niệm & Danh pháp",
+                question: "Hãy chọn định nghĩa đúng trong các định nghĩa sau:",
+                options: [
+                    { id: "A", text: "Ester là những hợp chất hữu cơ trong phân tử có nhóm chức –COO– liên kết với các gốc R và R'." },
+                    { id: "B", text: "Ester là hợp chất sinh ra khi thế nhóm –OH trong nhóm –COOH của phân tử acid bằng nhóm –OR'." },
+                    { id: "C", text: "Ester là hợp chất sinh ra khi thế –H trong nhóm –COOH của phân tử acid bằng nhóm R'." },
+                    { id: "D", text: "Ester là hợp chất sinh ra khi cho acid tác dụng với alcohol." }
+                ],
+                correctAnswer: "B",
+                explanation: "Theo định nghĩa SGK, khi thay thế nhóm –OH ở nhóm carboxyl (–COOH) của carboxylic acid bằng nhóm –OR' thì được ester.",
+                source: "Câu 1 tài liệu gốc"
+            },
+            {
+                id: 2, originalIndex: 1, topic: "Khái niệm & Danh pháp",
+                question: "Trong công thức của ester đơn chức RCOOR', phát biểu nào sau đây đúng?",
+                options: [
+                    { id: "A", text: "R phải là gốc hydrocarbon." },
+                    { id: "B", text: "R' có thể là nguyên tử H hoặc gốc hydrocarbon." },
+                    { id: "C", text: "R có thể là nguyên tử H hoặc gốc hydrocarbon." },
+                    { id: "D", text: "RCOOR' và R'COOR là 2 cách viết của cùng 1 ester." }
+                ],
+                correctAnswer: "C",
+                explanation: "Trong RCOOR', R có thể là H (ester của formic acid) hoặc gốc hydrocarbon; còn R' bắt buộc là gốc hydrocarbon.",
+                source: "Câu 2 tài liệu gốc"
+            },
+            {
+                id: 3, originalIndex: 2, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Ester nào sau đây có mùi đặc trưng của quả lê?",
+                options: [
+                    { id: "A", text: "Isoamyl acetate." },
+                    { id: "B", text: "Propyl acetate." },
+                    { id: "C", text: "Isopropyl acetate." },
+                    { id: "D", text: "Benzyl acetate." }
+                ],
+                correctAnswer: "A",
+                explanation: "Theo bảng đáp án tài liệu nguồn, đáp án đúng là A (Isoamyl acetate).",
+                source: "Câu 3 tài liệu gốc"
+            },
+            {
+                id: 4, originalIndex: 3, topic: "Khái niệm & Danh pháp",
+                question: "Methyl propenoate có công thức cấu tạo thu gọn là:",
+                options: [
+                    { id: "A", text: "CH3COOC2H5." },
+                    { id: "B", text: "CH2=CHCOOCH3." },
+                    { id: "C", text: "C2H5COOCH3." },
+                    { id: "D", text: "CH3COOCH3." }
+                ],
+                correctAnswer: "B",
+                explanation: "Methyl là gốc –CH3, propenoate (acrylate) là gốc CH2=CHCOO– → CH2=CHCOOCH3.",
+                source: "Câu 4 tài liệu gốc"
+            },
+            {
+                id: 5, originalIndex: 4, topic: "Khái niệm & Danh pháp",
+                question: "Chất nào sau đây là ester?",
+                options: [
+                    { id: "A", text: "HCOOH." },
+                    { id: "B", text: "CH3CHO." },
+                    { id: "C", text: "CH3OH." },
+                    { id: "D", text: "CH3COOC2H5." }
+                ],
+                correctAnswer: "D",
+                explanation: "CH3COOC2H5 có nhóm chức ester –COO–. HCOOH là acid, CH3CHO là aldehyde, CH3OH là alcohol.",
+                source: "Câu 5 tài liệu gốc"
+            },
+            {
+                id: 6, originalIndex: 5, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Một số ester được dùng trong tách, chiết các hợp chất hữu cơ là nhờ các ester:",
+                options: [
+                    { id: "A", text: "là chất lỏng dễ bay hơi." },
+                    { id: "B", text: "có mùi thơm, an toàn với người." },
+                    { id: "C", text: "hòa tan tốt trong các hợp chất hữu cơ." },
+                    { id: "D", text: "đều có nguồn gốc từ thiên nhiên." }
+                ],
+                correctAnswer: "C",
+                explanation: "Ester không tan hoặc rất ít tan trong nước nhưng hòa tan tốt nhiều hợp chất hữu cơ nên dùng làm dung môi tách, chiết.",
+                source: "Câu 6 tài liệu gốc"
+            },
+            {
+                id: 7, originalIndex: 6, topic: "Khái niệm & Danh pháp",
+                question: "Ester X được tạo bởi methyl alcohol và acetic acid. Công thức của X là:",
+                options: [
+                    { id: "A", text: "HCOOC2H5." },
+                    { id: "B", text: "CH3COOC2H5." },
+                    { id: "C", text: "CH3COOCH3." },
+                    { id: "D", text: "HCOOCH3." }
+                ],
+                correctAnswer: "C",
+                explanation: "Acetic acid (CH3COOH) + methyl alcohol (CH3OH) → methyl acetate (CH3COOCH3) + H2O.",
+                source: "Câu 7 tài liệu gốc"
+            },
+            {
+                id: 8, originalIndex: 7, topic: "Khái niệm & Danh pháp",
+                question: "Trong các chất sau đây, chất nào là ester?",
+                options: [
+                    { id: "A", text: "C2H3COOH." },
+                    { id: "B", text: "C2H5OH." },
+                    { id: "C", text: "C2H5COOC2H3." },
+                    { id: "D", text: "CH3CHO." }
+                ],
+                correctAnswer: "C",
+                explanation: "C2H5COOC2H3 (vinyl propionate) có nhóm chức –COO– liên kết với gốc hydrocarbon.",
+                source: "Câu 8 tài liệu gốc"
+            },
+            {
+                id: 9, originalIndex: 8, topic: "Khái niệm & Danh pháp",
+                question: "Chất nào sau đây không phải là ester?",
+                options: [
+                    { id: "A", text: "CH3OOCCH3." },
+                    { id: "B", text: "C3H5(COOCH3)3." },
+                    { id: "C", text: "CH3COOC2H5." },
+                    { id: "D", text: "HOOCCH3." }
+                ],
+                correctAnswer: "D",
+                explanation: "HOOCCH3 (CH3COOH) là acetic acid, không phải ester.",
+                source: "Câu 9 tài liệu gốc"
+            },
+            {
+                id: 10, originalIndex: 9, topic: "Khái niệm & Danh pháp",
+                question: "Hợp chất nào dưới đây thuộc loại ester?",
+                options: [
+                    { id: "A", text: "HOCH2CH2CHO." },
+                    { id: "B", text: "CH3CH2COOCH3." },
+                    { id: "C", text: "HOCH2COCH3." },
+                    { id: "D", text: "CH2CH2CH2COOH." }
+                ],
+                correctAnswer: "B",
+                explanation: "CH3CH2COOCH3 (methyl propionate) là ester đơn chức.",
+                source: "Câu 10 tài liệu gốc"
+            },
+            {
+                id: 11, originalIndex: 10, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester nào sau đây được điều chế từ carboxylic acid và alcohol tương ứng trong điều kiện thích hợp?",
+                options: [
+                    { id: "A", text: "CH3COOC2H3." },
+                    { id: "B", text: "CH3COOC6H5." },
+                    { id: "C", text: "CH3COOC3H7." },
+                    { id: "D", text: "C2H3OOCCH2C6H5." }
+                ],
+                correctAnswer: "C",
+                explanation: "CH3COOC3H7 điều chế trực tiếp từ CH3COOH và C3H7OH. Các ester của vinyl hoặc phenol không điều chế trực tiếp từ acid và alcohol tương ứng.",
+                source: "Câu 11 tài liệu gốc"
+            },
+            {
+                id: 12, originalIndex: 11, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester nào sau đây không được điều chế từ carboxylic acid và alcohol tương ứng?",
+                options: [
+                    { id: "A", text: "CH3COOC2H5." },
+                    { id: "B", text: "C2H3COOC6H5." },
+                    { id: "C", text: "CH3COOC2H5." },
+                    { id: "D", text: "C2H5OOCC6H5." }
+                ],
+                correctAnswer: "B",
+                explanation: "C2H3COOC6H5 (phenyl acrylate) là ester của phenol nên không điều chế trực tiếp từ carboxylic acid và alcohol.",
+                source: "Câu 12 tài liệu gốc"
+            },
+            {
+                id: 13, originalIndex: 12, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester nào sau đây không được điều chế từ carboxylic acid và alcohol tương ứng?",
+                options: [
+                    { id: "A", text: "C2H3OOCCH3." },
+                    { id: "B", text: "CH3COOCH2C6H5." },
+                    { id: "C", text: "CH3COOC2H5." },
+                    { id: "D", text: "C2H3COOCH2C6H5." }
+                ],
+                correctAnswer: "A",
+                explanation: "C2H3OOCCH3 (vinyl acetate) là ester của alcohol không bền nên được điều chế từ acid và alkyne (acetylene).",
+                source: "Câu 13 tài liệu gốc"
+            },
+            {
+                id: 14, originalIndex: 13, topic: "Khái niệm & Danh pháp",
+                question: "Chất X có công thức phân tử C3H6O2, là ester của formic acid. Công thức cấu tạo thu gọn của X là:",
+                options: [
+                    { id: "A", text: "HCOOC2H5." },
+                    { id: "B", text: "HCOOCH3." },
+                    { id: "C", text: "HOC2H4CHO." },
+                    { id: "D", text: "C2H5COOH." }
+                ],
+                correctAnswer: "A",
+                explanation: "Ester của formic acid có dạng HCOOR'. Với C3H6O2 thì R' là C2H5 → HCOOC2H5.",
+                source: "Câu 14 tài liệu gốc"
+            },
+            {
+                id: 15, originalIndex: 14, topic: "Khái niệm & Danh pháp",
+                question: "Hợp chất hữu cơ X là ester no, đơn chức, mạch hở. Công thức phân tử tổng quát của X là:",
+                options: [
+                    { id: "A", text: "CnH2nO2 (n ≥ 2)." },
+                    { id: "B", text: "CnH2nO2 (n ≥ 1)." },
+                    { id: "C", text: "CnH2n+2O2 (n ≥ 1)." },
+                    { id: "D", text: "CnH2n-2O2 (n ≥ 2)." }
+                ],
+                correctAnswer: "A",
+                explanation: "Ester đơn giản nhất là HCOOCH3 có 2 nguyên tử C, do đó n ≥ 2.",
+                source: "Câu 15 tài liệu gốc"
+            },
+            {
+                id: 16, originalIndex: 15, topic: "Khái niệm & Danh pháp",
+                question: "Chất nào sau đây là ester no, đơn chức, mạch hở?",
+                options: [
+                    { id: "A", text: "CH3COOC2H3." },
+                    { id: "B", text: "HCOOCH2C6H5." },
+                    { id: "C", text: "(C2H3COO)2C2H4." },
+                    { id: "D", text: "HCOOC2H5." }
+                ],
+                correctAnswer: "D",
+                explanation: "HCOOC2H5 (ethyl formate) có công thức phân tử C3H6O2, thỏa mãn CnH2nO2 (n ≥ 2).",
+                source: "Câu 19 tài liệu gốc"
+            },
+            {
+                id: 17, originalIndex: 16, topic: "Khái niệm & Danh pháp",
+                question: "Chất nào sau đây thuộc loại ester không no (có 1 liên kết π ở gốc alcohol), đơn chức, mạch hở?",
+                options: [
+                    { id: "A", text: "C2H3COOCH3." },
+                    { id: "B", text: "CH3OOCC2H3." },
+                    { id: "C", text: "C2H3OOCC2H5." },
+                    { id: "D", text: "(C2H3COO)2C2H4." }
+                ],
+                correctAnswer: "C",
+                explanation: "Viết lại C2H3OOCC2H5 là C2H5COOC2H3, có 1 liên kết đôi C=C ở gốc alcohol (vinyl).",
+                source: "Câu 20 tài liệu gốc"
+            },
+            {
+                id: 18, originalIndex: 17, topic: "Khái niệm & Danh pháp",
+                question: "Công thức tổng quát của ester no, hai chức, mạch hở là:",
+                options: [
+                    { id: "A", text: "CnH2n+2O4." },
+                    { id: "B", text: "CnH2n-2O4." },
+                    { id: "C", text: "CnH2n-2O2." },
+                    { id: "D", text: "CnH2nO2." }
+                ],
+                correctAnswer: "B",
+                explanation: "Ester no, 2 chức, mạch hở có 2 nhóm –COO– (k = 2) và 4 nguyên tử O → CnH2n-2O4.",
+                source: "Câu 21 tài liệu gốc"
+            },
+            {
+                id: 19, originalIndex: 18, topic: "Khái niệm & Danh pháp",
+                question: "Chất nào sau đây không phải là ester?",
+                options: [
+                    { id: "A", text: "HCOOC2H5." },
+                    { id: "B", text: "C2H5CHO." },
+                    { id: "C", text: "CH3COOCH=CH2." },
+                    { id: "D", text: "CH3-OOC-CH2-CH2-COO-C2H5." }
+                ],
+                correctAnswer: "B",
+                explanation: "C2H5CHO là aldehyde (propanal).",
+                source: "Câu 36 tài liệu gốc"
+            },
+            {
+                id: 20, originalIndex: 19, topic: "Khái niệm & Danh pháp",
+                question: "Chất nào sau đây không phải là ester?",
+                options: [
+                    { id: "A", text: "HCOOCH3." },
+                    { id: "B", text: "C3H5(COOCH3)3." },
+                    { id: "C", text: "CH3COOC2H5." },
+                    { id: "D", text: "C2H5OC2H5." }
+                ],
+                correctAnswer: "D",
+                explanation: "C2H5OC2H5 (diethyl ether) thuộc loại ether.",
+                source: "Câu 37 tài liệu gốc"
+            },
+            {
+                id: 21, originalIndex: 20, topic: "Khái niệm & Danh pháp",
+                question: "Chất nào sau đây là ester no, đơn chức, mạch hở?",
+                options: [
+                    { id: "A", text: "HCOOC2H5." },
+                    { id: "B", text: "CH3COOC6H5." },
+                    { id: "C", text: "(HCOO)2C2H4." },
+                    { id: "D", text: "CH3COOCH=CH2." }
+                ],
+                correctAnswer: "A",
+                explanation: "HCOOC2H5 là ester no, đơn chức, mạch hở.",
+                source: "Câu 41 tài liệu gốc"
+            },
+            {
+                id: 22, originalIndex: 21, topic: "Khái niệm & Danh pháp",
+                question: "Ester X được tạo thành từ acetic acid và methanol có công thức phân tử là:",
+                options: [
+                    { id: "A", text: "C4H8O2." },
+                    { id: "B", text: "C4H10O2." },
+                    { id: "C", text: "C2H4O2." },
+                    { id: "D", text: "C3H6O2." }
+                ],
+                correctAnswer: "D",
+                explanation: "Methyl acetate là CH3COOCH3 → công thức phân tử C3H6O2.",
+                source: "Câu 42 tài liệu gốc"
+            },
+            {
+                id: 23, originalIndex: 22, topic: "Khái niệm & Danh pháp",
+                question: "Chất nào sau đây thuộc loại ester không no (có 1 liên kết π ở gốc acid), đơn chức, mạch hở?",
+                options: [
+                    { id: "A", text: "CH3COOC2H5." },
+                    { id: "B", text: "CH3COOCH=CH2." },
+                    { id: "C", text: "C2H3COOCH3." },
+                    { id: "D", text: "(C2H3COO)2C2H4." }
+                ],
+                correctAnswer: "C",
+                explanation: "C2H3COOCH3 có gốc acid là C2H3– (vinyl/acryl) chứa 1 liên kết đôi C=C.",
+                source: "Câu 43 tài liệu gốc"
+            },
+            {
+                id: 24, originalIndex: 23, topic: "Khái niệm & Danh pháp",
+                question: "Ester nào sau đây là đồng phân với methacrylic acid?",
+                options: [
+                    { id: "A", text: "Methyl acrylate." },
+                    { id: "B", text: "Ethyl acrylate." },
+                    { id: "C", text: "Vinyl formate." },
+                    { id: "D", text: "Ethyl acetate." }
+                ],
+                correctAnswer: "A",
+                explanation: "Methacrylic acid là C4H6O2. Methyl acrylate (CH2=CHCOOCH3) cũng có CTPT C4H6O2.",
+                source: "Câu 44 tài liệu gốc"
+            },
+            {
+                id: 25, originalIndex: 24, topic: "Khái niệm & Danh pháp",
+                question: "Chất X có công thức cấu tạo thu gọn HCOOCH3. Tên gọi của X là:",
+                options: [
+                    { id: "A", text: "methyl acetate." },
+                    { id: "B", text: "ethyl acetate." },
+                    { id: "C", text: "ethyl formate." },
+                    { id: "D", text: "methyl formate." }
+                ],
+                correctAnswer: "D",
+                explanation: "Gốc –CH3 là methyl, gốc HCOO– là formate → methyl formate.",
+                source: "Câu 69 tài liệu gốc"
+            },
+            {
+                id: 26, originalIndex: 25, topic: "Khái niệm & Danh pháp",
+                question: "Ester CH3COOCH2CH2CH3 có tên gọi là:",
+                options: [
+                    { id: "A", text: "isopropyl formate." },
+                    { id: "B", text: "ethyl acetate." },
+                    { id: "C", text: "propyl acetate." },
+                    { id: "D", text: "propyl formate." }
+                ],
+                correctAnswer: "C",
+                explanation: "Gốc –CH2CH2CH3 là propyl, gốc CH3COO– là acetate → propyl acetate.",
+                source: "Câu 70 tài liệu gốc"
+            },
+            {
+                id: 27, originalIndex: 26, topic: "Khái niệm & Danh pháp",
+                question: "Chất E có công thức cấu tạo CH3OOCCH=CH2. Tên gọi của E là:",
+                options: [
+                    { id: "A", text: "methyl acrylate." },
+                    { id: "B", text: "vinyl acetate." },
+                    { id: "C", text: "methyl acetate." },
+                    { id: "D", text: "propyl formate." }
+                ],
+                correctAnswer: "A",
+                explanation: "Viết lại là CH2=CHCOOCH3 → methyl acrylate.",
+                source: "Câu 71 tài liệu gốc"
+            },
+            {
+                id: 28, originalIndex: 27, topic: "Khái niệm & Danh pháp",
+                question: "Tên gọi của ester C2H5COOCH(CH3)2 là:",
+                options: [
+                    { id: "A", text: "propyl acetate." },
+                    { id: "B", text: "isopropyl propionate." },
+                    { id: "C", text: "isopropyl acrylate." },
+                    { id: "D", text: "isopropyl acetate." }
+                ],
+                correctAnswer: "B",
+                explanation: "Gốc –CH(CH3)2 là isopropyl, gốc C2H5COO– là propionate → isopropyl propionate.",
+                source: "Câu 72 tài liệu gốc"
+            },
+            {
+                id: 29, originalIndex: 28, topic: "Khái niệm & Danh pháp",
+                question: "Tên gọi của ester CH3COOC2H5 là:",
+                options: [
+                    { id: "A", text: "methyl acetate." },
+                    { id: "B", text: "methyl propionate." },
+                    { id: "C", text: "ethyl acetate." },
+                    { id: "D", text: "ethyl propionate." }
+                ],
+                correctAnswer: "C",
+                explanation: "CH3COOC2H5 là ethyl acetate.",
+                source: "Câu 73 tài liệu gốc"
+            },
+            {
+                id: 30, originalIndex: 29, topic: "Khái niệm & Danh pháp",
+                question: "Ester C2H3OCOC2H5 có tên gọi là:",
+                options: [
+                    { id: "A", text: "ethyl formate." },
+                    { id: "B", text: "vinyl acetate." },
+                    { id: "C", text: "vinyl propionate." },
+                    { id: "D", text: "ethyl propionate." }
+                ],
+                correctAnswer: "C",
+                explanation: "Viết lại là C2H5COOC2H3 (gốc vinyl –CH=CH2 và gốc propionate C2H5COO–).",
+                source: "Câu 74 tài liệu gốc"
+            },
+            {
+                id: 31, originalIndex: 30, topic: "Khái niệm & Danh pháp",
+                question: "Cho ester có công thức cấu tạo: CH2=C(CH3)COOCH3. Tên gọi của ester đó là:",
+                options: [
+                    { id: "A", text: "methyl acrylate." },
+                    { id: "B", text: "methyl methacrylate." },
+                    { id: "C", text: "methyl acetate." },
+                    { id: "D", text: "methyl formate." }
+                ],
+                correctAnswer: "B",
+                explanation: "Gốc acid là CH2=C(CH3)COO– (methacrylate), gốc –CH3 là methyl → methyl methacrylate.",
+                source: "Câu 75 tài liệu gốc"
+            },
+            {
+                id: 32, originalIndex: 31, topic: "Khái niệm & Danh pháp",
+                question: "HCOOC6H5 có tên gọi là:",
+                options: [
+                    { id: "A", text: "methyl benzoate." },
+                    { id: "B", text: "benzyl formate." },
+                    { id: "C", text: "phenyl acetate." },
+                    { id: "D", text: "phenyl formate." }
+                ],
+                correctAnswer: "D",
+                explanation: "Gốc –C6H5 là phenyl, gốc HCOO– là formate → phenyl formate.",
+                source: "Câu 76 tài liệu gốc"
+            },
+            {
+                id: 33, originalIndex: 32, topic: "Khái niệm & Danh pháp",
+                question: "Ester X có công thức cấu tạo CH3COOCH2C6H5. Tên gọi của X là:",
+                options: [
+                    { id: "A", text: "benzyl acetate." },
+                    { id: "B", text: "phenyl acetate." },
+                    { id: "C", text: "phenyl benzoate." },
+                    { id: "D", text: "methyl benzoate." }
+                ],
+                correctAnswer: "A",
+                explanation: "Gốc –CH2C6H5 là benzyl → benzyl acetate.",
+                source: "Câu 77 tài liệu gốc"
+            },
+            {
+                id: 34, originalIndex: 33, topic: "Khái niệm & Danh pháp",
+                question: "Ester X mạch hở có công thức phân tử C3H4O2. Vậy X là:",
+                options: [
+                    { id: "A", text: "vinyl acetate." },
+                    { id: "B", text: "methyl acetate." },
+                    { id: "C", text: "methyl formate." },
+                    { id: "D", text: "vinyl formate." }
+                ],
+                correctAnswer: "D",
+                explanation: "Ester C3H4O2 có 1 liên kết đôi C=C duy nhất là HCOOCH=CH2 (vinyl formate).",
+                source: "Câu 79 tài liệu gốc"
+            },
+            {
+                id: 35, originalIndex: 34, topic: "Khái niệm & Danh pháp",
+                question: "Ester X có công thức cấu tạo (COOC2H5)2. Tên gọi của X là:",
+                options: [
+                    { id: "A", text: "diethyl oxalate." },
+                    { id: "B", text: "dimethyl oxalate." },
+                    { id: "C", text: "ethyl formate." },
+                    { id: "D", text: "diethyl oxalic." }
+                ],
+                correctAnswer: "A",
+                explanation: "Ester của oxalic acid với 2 gốc ethyl → diethyl oxalate.",
+                source: "Câu 80 tài liệu gốc"
+            },
+            {
+                id: 36, originalIndex: 35, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Isoamyl acetate là ester có mùi chuối chín. Công thức phân tử ester đó là:",
+                options: [
+                    { id: "A", text: "C4H8O2." },
+                    { id: "B", text: "C5H10O2." },
+                    { id: "C", text: "C7H14O2." },
+                    { id: "D", text: "C6H12O2." }
+                ],
+                correctAnswer: "C",
+                explanation: "Isoamyl acetate là CH3COOCH2CH2CH(CH3)2 → C7H14O2.",
+                source: "Câu 84 tài liệu gốc"
+            },
+            {
+                id: 37, originalIndex: 36, topic: "Khái niệm & Danh pháp",
+                question: "Ester X có công thức cấu tạo thu gọn là CH3OCOCH3. Tên gọi của X là:",
+                options: [
+                    { id: "A", text: "Methyl acetate." },
+                    { id: "B", text: "Ethyl formate." },
+                    { id: "C", text: "Methyl formate." },
+                    { id: "D", text: "Ethyl acetate." }
+                ],
+                correctAnswer: "A",
+                explanation: "CH3OCOCH3 là cách viết ngược của CH3COOCH3 (methyl acetate).",
+                source: "Câu 99 tài liệu gốc"
+            },
+            {
+                id: 38, originalIndex: 37, topic: "Khái niệm & Danh pháp",
+                question: "Tên gọi của HCOOC2H5 là:",
+                options: [
+                    { id: "A", text: "methyl formate." },
+                    { id: "B", text: "ethyl formate." },
+                    { id: "C", text: "methyl acetate." },
+                    { id: "D", text: "ethyl acetate." }
+                ],
+                correctAnswer: "B",
+                explanation: "Gốc –C2H5 là ethyl, HCOO– là formate → ethyl formate.",
+                source: "Câu 100 tài liệu gốc"
+            },
+            {
+                id: 39, originalIndex: 38, topic: "Tính chất hóa học & Điều chế",
+                question: "Phản ứng hoá học nào sau đây xảy ra thuận nghịch?",
+                options: [
+                    { id: "A", text: "Đun nóng ethyl acetate với dung dịch H2SO4 loãng." },
+                    { id: "B", text: "Đun nóng ethyl acetate với dung dịch NaOH." },
+                    { id: "C", text: "Hydrogen hoá chất béo có gốc acid không no." },
+                    { id: "D", text: "Đun nóng chất béo với dung dịch NaOH." }
+                ],
+                correctAnswer: "A",
+                explanation: "Phản ứng thủy phân ester trong môi trường acid là phản ứng thuận nghịch.",
+                source: "Câu 102 tài liệu gốc"
+            },
+            {
+                id: 40, originalIndex: 39, topic: "Tính chất hóa học & Điều chế",
+                question: "Phát biểu nào sau đây sai?",
+                options: [
+                    { id: "A", text: "Propionic acid và methyl acetate là đồng phân cấu tạo của nhau." },
+                    { id: "B", text: "Methyl acrylate không có tham gia phản ứng trùng hợp tạo polymer." },
+                    { id: "C", text: "Methyl ethanoate có tham gia phản ứng thủy phân." },
+                    { id: "D", text: "Ethyl formate có khả năng tham gia phản ứng tráng bạc." }
+                ],
+                correctAnswer: "B",
+                explanation: "Methyl acrylate có liên kết đôi C=C nên tham gia phản ứng trùng hợp tạo poly(methyl acrylate).",
+                source: "Câu 104 tài liệu gốc"
+            },
+            {
+                id: 41, originalIndex: 40, topic: "Khái niệm & Danh pháp",
+                question: "Vinyl acetate có công thức là:",
+                options: [
+                    { id: "A", text: "CH3COOCH=CH2." },
+                    { id: "B", text: "CH3COOCH(CH3)2." },
+                    { id: "C", text: "CH2=CHCOOCH3." },
+                    { id: "D", text: "HCOOCH2CH3." }
+                ],
+                correctAnswer: "A",
+                explanation: "Vinyl là –CH=CH2, acetate là CH3COO– → CH3COOCH=CH2.",
+                source: "Câu 105 tài liệu gốc"
+            },
+            {
+                id: 42, originalIndex: 41, topic: "Khái niệm & Danh pháp",
+                question: "Isopropyl benzoate có công thức là:",
+                options: [
+                    { id: "A", text: "C6H5COOCH2CH(CH3)2." },
+                    { id: "B", text: "(CH3)2CHCOOC6H5." },
+                    { id: "C", text: "C6H5COOCH(CH3)2." },
+                    { id: "D", text: "C3H7COOC6H5." }
+                ],
+                correctAnswer: "C",
+                explanation: "Benzoate là C6H5COO–, isopropyl là –CH(CH3)2.",
+                source: "Câu 106 tài liệu gốc"
+            },
+            {
+                id: 43, originalIndex: 42, topic: "Khái niệm & Danh pháp",
+                question: "Phenyl acetate có công thức là:",
+                options: [
+                    { id: "A", text: "CH3COOCH2C6H5." },
+                    { id: "B", text: "CH3COOC6H4CH3." },
+                    { id: "C", text: "CH3COOC6H5." },
+                    { id: "D", text: "HCOOC6H5." }
+                ],
+                correctAnswer: "C",
+                explanation: "Phenyl là –C6H5, acetate là CH3COO– → CH3COOC6H5.",
+                source: "Câu 108 tài liệu gốc"
+            },
+            {
+                id: 44, originalIndex: 43, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Tính chất vật lý nào sau đây không phải của ester?",
+                options: [
+                    { id: "A", text: "dễ bay hơi." },
+                    { id: "B", text: "nặng hơn nước." },
+                    { id: "C", text: "ít tan trong nước." },
+                    { id: "D", text: "có mùi thơm." }
+                ],
+                correctAnswer: "B",
+                explanation: "Các ester thường nhẹ hơn nước (D < 1 g/cm³).",
+                source: "Câu 117 tài liệu gốc"
+            },
+            {
+                id: 45, originalIndex: 44, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Nhận định nào sau đây sai?",
+                options: [
+                    { id: "A", text: "Các ester thường có khối lượng riêng thấp." },
+                    { id: "B", text: "Các ester rất ít tan trong nước." },
+                    { id: "C", text: "Các ester thường có mùi thơm đặc trưng." },
+                    { id: "D", text: "Các ester đều tồn tại ở thể lỏng." }
+                ],
+                correctAnswer: "D",
+                explanation: "Các ester có khối lượng phân tử lớn (như sáp, chất béo no) tồn tại ở thể rắn ở điều kiện thường.",
+                source: "Câu 118 tài liệu gốc"
+            },
+
+            // --- PHẦN 2: 45 CÂU SAU ---
+            {
+                id: 46, originalIndex: 45, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Trong các chất: CH3COOH, CH3CH2OH, CH3COOCH3, CH3OH, chất ít tan nhất trong nước là:",
+                options: [
+                    { id: "A", text: "CH3COOH." },
+                    { id: "B", text: "CH3COOCH3." },
+                    { id: "C", text: "CH3CH2OH." },
+                    { id: "D", text: "CH3OH." }
+                ],
+                correctAnswer: "B",
+                explanation: "CH3COOCH3 (ester) không tạo được liên kết hydrogen với nước mạnh như acid và alcohol nên ít tan nhất.",
+                source: "Câu 120 tài liệu gốc"
+            },
+            {
+                id: 47, originalIndex: 46, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Chất nào sau đây có nhiệt độ sôi cao nhất?",
+                options: [
+                    { id: "A", text: "HOOCCH3." },
+                    { id: "B", text: "HCOOCH3." },
+                    { id: "C", text: "C2H5OH." },
+                    { id: "D", text: "H2O." }
+                ],
+                correctAnswer: "A",
+                explanation: "HOOCCH3 (CH3COOH) là carboxylic acid có liên kết hydrogen liên phân tử bền vững nhất (118°C).",
+                source: "Câu 122 tài liệu gốc"
+            },
+            {
+                id: 48, originalIndex: 47, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Chất nào có nhiệt độ sôi thấp nhất?",
+                options: [
+                    { id: "A", text: "C4H9OH." },
+                    { id: "B", text: "C3H7COOH." },
+                    { id: "C", text: "CH3COOC2H5." },
+                    { id: "D", text: "C6H5OH." }
+                ],
+                correctAnswer: "C",
+                explanation: "Ester (CH3COOC2H5) không có liên kết hydrogen giữa các phân tử nên có nhiệt độ sôi thấp nhất.",
+                source: "Câu 123 tài liệu gốc"
+            },
+            {
+                id: 49, originalIndex: 48, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Ester nào sau đây có mùi chuối chín?",
+                options: [
+                    { id: "A", text: "Isoamyl acetate." },
+                    { id: "B", text: "Ethyl propionate." },
+                    { id: "C", text: "Ethyl formate." },
+                    { id: "D", text: "Ethyl butyrate." }
+                ],
+                correctAnswer: "A",
+                explanation: "Isoamyl acetate là ester nổi tiếng có mùi chuối chín (dầu chuối).",
+                source: "Câu 126 tài liệu gốc"
+            },
+            {
+                id: 50, originalIndex: 49, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Ester X có mùi thơm của hoa nhài. Công thức của X là:",
+                options: [
+                    { id: "A", text: "C6H5COOCH3." },
+                    { id: "B", text: "CH3COOCH2C6H5." },
+                    { id: "C", text: "CH3COOC6H5." },
+                    { id: "D", text: "C6H5CH2COOCH3." }
+                ],
+                correctAnswer: "B",
+                explanation: "Benzyl acetate (CH3COOCH2C6H5) có mùi thơm của hoa nhài.",
+                source: "Câu 127 tài liệu gốc"
+            },
+            {
+                id: 51, originalIndex: 50, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Ester ethyl butyrate (có mùi dứa) có công thức cấu tạo là:",
+                options: [
+                    { id: "A", text: "CH3COOCH2CH2CH(CH3)2." },
+                    { id: "B", text: "CH3COOCH(CH3)CH2CH2CH3." },
+                    { id: "C", text: "CH3COOCH2CH(CH3)2." },
+                    { id: "D", text: "CH3CH2CH2COOC2H5." }
+                ],
+                correctAnswer: "D",
+                explanation: "Butyrate là gốc CH3CH2CH2COO–, ethyl là –C2H5.",
+                source: "Câu 128 tài liệu gốc"
+            },
+            {
+                id: 52, originalIndex: 51, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester nào sau đây tác dụng với dung dịch NaOH thu được sodium acetate?",
+                options: [
+                    { id: "A", text: "CH3COOC2H5." },
+                    { id: "B", text: "C2H5COOCH3." },
+                    { id: "C", text: "HCOOCH3." },
+                    { id: "D", text: "HCOOC2H5." }
+                ],
+                correctAnswer: "A",
+                explanation: "Ester của acetic acid (CH3COOR') thủy phân trong NaOH thu được sodium acetate (CH3COONa).",
+                source: "Câu 130 tài liệu gốc"
+            },
+            {
+                id: 53, originalIndex: 52, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester nào sau đây tác dụng với NaOH thu được ethyl alcohol?",
+                options: [
+                    { id: "A", text: "CH3COOC3H7." },
+                    { id: "B", text: "HCOOC2H5." },
+                    { id: "C", text: "C2H5COOCH3." },
+                    { id: "D", text: "HCOOCH3." }
+                ],
+                correctAnswer: "B",
+                explanation: "HCOOC2H5 + NaOH → HCOONa + C2H5OH.",
+                source: "Câu 135 tài liệu gốc"
+            },
+            {
+                id: 54, originalIndex: 53, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester nào sau đây có phản ứng tráng bạc?",
+                options: [
+                    { id: "A", text: "CH3COOC2H5." },
+                    { id: "B", text: "CH3COOCH3." },
+                    { id: "C", text: "HOOCCH3." },
+                    { id: "D", text: "CH3OOCH." }
+                ],
+                correctAnswer: "D",
+                explanation: "Các ester của formic acid (HCOOR') có nhóm –CHO trong cấu tạo nên tham gia phản ứng tráng bạc.",
+                source: "Câu 136 tài liệu gốc"
+            },
+            {
+                id: 55, originalIndex: 54, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester nào sau đây tác dụng với NaOH theo tỉ lệ mol tương ứng 1:2?",
+                options: [
+                    { id: "A", text: "C2H5COOCH3." },
+                    { id: "B", text: "C6H5COOCH3." },
+                    { id: "C", text: "CH3COOC6H5." },
+                    { id: "D", text: "HCOOCH3." }
+                ],
+                correctAnswer: "C",
+                explanation: "Phenyl acetate (CH3COOC6H5) là ester của phenol nên phản ứng với NaOH theo tỉ lệ 1:2 tạo 2 muối và nước.",
+                source: "Câu 137 tài liệu gốc"
+            },
+            {
+                id: 56, originalIndex: 55, topic: "Tính chất hóa học & Điều chế",
+                question: "Xà phòng hóa ester nào sau đây thu được cả hai sản phẩm đều có khả năng tham gia phản ứng tráng bạc?",
+                options: [
+                    { id: "A", text: "Vinyl acetate." },
+                    { id: "B", text: "Allyl formate." },
+                    { id: "C", text: "Ethyl acrylate." },
+                    { id: "D", text: "Vinyl formate." }
+                ],
+                correctAnswer: "D",
+                explanation: "Vinyl formate (HCOOCH=CH2) + NaOH → HCOONa (tráng bạc) + CH3CHO (tráng bạc).",
+                source: "Câu 140 tài liệu gốc"
+            },
+            {
+                id: 57, originalIndex: 56, topic: "Tính chất hóa học & Điều chế",
+                question: "Chất nào sau đây khi đun nóng với dung dịch NaOH thu được sản phẩm có aldehyde?",
+                options: [
+                    { id: "A", text: "CH3-COO-CH=CH-CH3." },
+                    { id: "B", text: "CH3-COO-C(CH3)=CH2." },
+                    { id: "C", text: "CH2=CH-COO-CH2-CH3." },
+                    { id: "D", text: "CH3-COO-CH2-CH=CH2." }
+                ],
+                correctAnswer: "A",
+                explanation: "Ester có dạng R-COO-CH=CH-R' thủy phân trong kiềm tạo muối và aldehyde.",
+                source: "Câu 141 tài liệu gốc"
+            },
+            {
+                id: 58, originalIndex: 57, topic: "Tính chất hóa học & Điều chế",
+                question: "Đun nóng ester phenyl acetate với lượng dư dung dịch NaOH, thu được các sản phẩm hữu cơ là:",
+                options: [
+                    { id: "A", text: "CH3OH và C6H5ONa." },
+                    { id: "B", text: "CH3COOH và C6H5ONa." },
+                    { id: "C", text: "CH3COOH và C6H5OH." },
+                    { id: "D", text: "CH3COONa và C6H5ONa." }
+                ],
+                correctAnswer: "D",
+                explanation: "CH3COOC6H5 + 2NaOH → CH3COONa + C6H5ONa + H2O.",
+                source: "Câu 147 tài liệu gốc"
+            },
+            {
+                id: 59, originalIndex: 58, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Polymer dùng để chế tạo thủy tinh hữu cơ (poly(methyl methacrylate)) được điều chế bằng phản ứng trùng hợp:",
+                options: [
+                    { id: "A", text: "CH3COOCH=CH2." },
+                    { id: "B", text: "C6H5CH=CH2." },
+                    { id: "C", text: "CH2=CHCOOCH3." },
+                    { id: "D", text: "CH2=C(CH3)COOCH3." }
+                ],
+                correctAnswer: "D",
+                explanation: "Thủy tinh hữu cơ (Plexiglas) được trùng hợp từ methyl methacrylate CH2=C(CH3)COOCH3.",
+                source: "Câu 152 tài liệu gốc"
+            },
+            {
+                id: 60, originalIndex: 59, topic: "Tính chất hóa học & Điều chế",
+                question: "Đun nóng ester CH3COOC2H5 với một lượng vừa đủ dung dịch NaOH, sản phẩm thu được là:",
+                options: [
+                    { id: "A", text: "CH3COONa và CH3OH." },
+                    { id: "B", text: "CH3COONa và C2H5OH." },
+                    { id: "C", text: "HCOONa và C2H5OH." },
+                    { id: "D", text: "C2H5COONa và CH3OH." }
+                ],
+                correctAnswer: "B",
+                explanation: "CH3COOC2H5 + NaOH → CH3COONa + C2H5OH.",
+                source: "Câu 153 tài liệu gốc"
+            },
+            {
+                id: 61, originalIndex: 60, topic: "Tính chất hóa học & Điều chế",
+                question: "Ở điều kiện thích hợp, hai chất phản ứng với nhau tạo thành methyl formate là:",
+                options: [
+                    { id: "A", text: "HCOOH và NaOH." },
+                    { id: "B", text: "HCOOH và CH3OH." },
+                    { id: "C", text: "HCOOH và C2H5NH2." },
+                    { id: "D", text: "CH3COONa và CH3OH." }
+                ],
+                correctAnswer: "B",
+                explanation: "Formic acid (HCOOH) + methanol (CH3OH) → methyl formate (HCOOCH3) + H2O.",
+                source: "Câu 155 tài liệu gốc"
+            },
+            {
+                id: 62, originalIndex: 61, topic: "Tính chất hóa học & Điều chế",
+                question: "Phát biểu nào sau đây là không đúng?",
+                options: [
+                    { id: "A", text: "So với các đồng phân là carboxylic acid, ester luôn có nhiệt độ sôi thấp hơn." },
+                    { id: "B", text: "Phản ứng ester hóa là phản ứng thuận nghịch." },
+                    { id: "C", text: "Phản ứng xà phòng hóa là phản ứng thuận nghịch." },
+                    { id: "D", text: "Ester là những chất lỏng hoặc chất rắn ở nhiệt độ thường." }
+                ],
+                correctAnswer: "C",
+                explanation: "Phản ứng xà phòng hóa (thủy phân trong môi trường kiềm) là phản ứng một chiều.",
+                source: "Câu 162 tài liệu gốc"
+            },
+            {
+                id: 63, originalIndex: 62, topic: "Tính chất hóa học & Điều chế",
+                question: "Phản ứng giữa C2H5OH với CH3COOH (xúc tác H2SO4 đặc, đun nóng) là phản ứng:",
+                options: [
+                    { id: "A", text: "xà phòng hóa." },
+                    { id: "B", text: "ester hóa." },
+                    { id: "C", text: "thủy phân." },
+                    { id: "D", text: "trùng hợp." }
+                ],
+                correctAnswer: "B",
+                explanation: "Phản ứng giữa carboxylic acid và alcohol tạo ester và nước gọi là phản ứng ester hóa.",
+                source: "Câu 163 tài liệu gốc"
+            },
+            {
+                id: 64, originalIndex: 63, topic: "Tính chất hóa học & Điều chế",
+                question: "Thủy phân hoàn toàn methyl propionate trong dung dịch NaOH, sản phẩm thu được là:",
+                options: [
+                    { id: "A", text: "CH3CH2COONa và CH3CH2OH." },
+                    { id: "B", text: "CH3COONa và CH3CH2OH." },
+                    { id: "C", text: "CH3CH2COOH và CH3OH." },
+                    { id: "D", text: "CH3CH2COONa và CH3OH." }
+                ],
+                correctAnswer: "D",
+                explanation: "CH3CH2COOCH3 + NaOH → CH3CH2COONa + CH3OH.",
+                source: "Câu 169 tài liệu gốc"
+            },
+            {
+                id: 65, originalIndex: 64, topic: "Tính chất hóa học & Điều chế",
+                question: "Thủy phân hoàn toàn ester dimethyl oxalate bằng dung dịch NaOH vừa đủ thu được:",
+                options: [
+                    { id: "A", text: "2 muối và 1 alcohol." },
+                    { id: "B", text: "1 muối và 2 alcohol." },
+                    { id: "C", text: "1 muối và 1 alcohol." },
+                    { id: "D", text: "2 muối và 2 alcohol." }
+                ],
+                correctAnswer: "C",
+                explanation: "(COOCH3)2 + 2NaOH → (COONa)2 (1 muối) + 2CH3OH (1 alcohol).",
+                source: "Câu 179 tài liệu gốc"
+            },
+            {
+                id: 66, originalIndex: 65, topic: "Tính chất hóa học & Điều chế",
+                question: "Thủy phân hoàn toàn hỗn hợp methyl formate và ethyl formate trong dung dịch NaOH, thu được sản phẩm gồm:",
+                options: [
+                    { id: "A", text: "1 muối và 2 alcohol." },
+                    { id: "B", text: "2 muối và 2 alcohol." },
+                    { id: "C", text: "1 muối và 1 alcohol." },
+                    { id: "D", text: "2 muối và 1 alcohol." }
+                ],
+                correctAnswer: "A",
+                explanation: "Đều là ester của formic acid nên cho 1 muối (HCOONa) và 2 alcohol (CH3OH, C2H5OH).",
+                source: "Câu 180 tài liệu gốc"
+            },
+            {
+                id: 67, originalIndex: 66, topic: "Tính chất hóa học & Điều chế",
+                question: "Thủy phân hoàn toàn hỗn hợp ethyl propionate và ethyl formate trong dung dịch NaOH, thu được sản phẩm gồm:",
+                options: [
+                    { id: "A", text: "1 muối và 1 alcohol." },
+                    { id: "B", text: "2 muối và 2 alcohol." },
+                    { id: "C", text: "1 muối và 2 alcohol." },
+                    { id: "D", text: "2 muối và 1 alcohol." }
+                ],
+                correctAnswer: "D",
+                explanation: "Cho 2 muối (C2H5COONa, HCOONa) và 1 alcohol (C2H5OH).",
+                source: "Câu 181 tài liệu gốc"
+            },
+            {
+                id: 68, originalIndex: 67, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Tính chất vật lí nào sau đây không phải của ester?",
+                options: [
+                    { id: "A", text: "dễ bay hơi." },
+                    { id: "B", text: "có mùi thơm." },
+                    { id: "C", text: "nhẹ hơn nước." },
+                    { id: "D", text: "tan tốt trong nước." }
+                ],
+                correctAnswer: "D",
+                explanation: "Ester ít tan hoặc không tan trong nước.",
+                source: "Câu 186 tài liệu gốc"
+            },
+            {
+                id: 69, originalIndex: 68, topic: "Tính chất vật lí & Ứng dụng",
+                question: "So với các acid, alcohol có cùng số nguyên tử carbon thì ester có nhiệt độ sôi:",
+                options: [
+                    { id: "A", text: "thấp hơn do khối lượng phân tử của ester nhỏ hơn nhiều." },
+                    { id: "B", text: "thấp hơn do giữa các phân tử ester không tồn tại liên kết hydrogen." },
+                    { id: "C", text: "cao hơn do giữa các phân tử ester có liên kết hydrogen bền vững." },
+                    { id: "D", text: "cao hơn do khối lượng phân tử của ester lớn hơn nhiều." }
+                ],
+                correctAnswer: "B",
+                explanation: "Giữa các phân tử ester không có liên kết hydrogen liên phân tử nên nhiệt độ sôi thấp hơn acid và alcohol tương ứng.",
+                source: "Câu 192 tài liệu gốc"
+            },
+            {
+                id: 70, originalIndex: 69, topic: "Tính chất hóa học & Điều chế",
+                question: "Phản ứng đặc trưng của ester là:",
+                options: [
+                    { id: "A", text: "Phản ứng cộng." },
+                    { id: "B", text: "Phản ứng thế." },
+                    { id: "C", text: "Phản ứng cháy." },
+                    { id: "D", text: "Phản ứng thủy phân." }
+                ],
+                correctAnswer: "D",
+                explanation: "Phản ứng đặc trưng nhất của ester là phản ứng thủy phân (trong môi trường acid hoặc kiềm).",
+                source: "Câu 202 tài liệu gốc"
+            },
+            {
+                id: 71, originalIndex: 70, topic: "Tính chất hóa học & Điều chế",
+                question: "Thủy phân ester trong môi trường kiềm, đun nóng gọi là:",
+                options: [
+                    { id: "A", text: "xà phòng hóa." },
+                    { id: "B", text: "hydrogen hóa." },
+                    { id: "C", text: "tráng bạc." },
+                    { id: "D", text: "hydrate hoá." }
+                ],
+                correctAnswer: "A",
+                explanation: "Phản ứng thủy phân ester trong dung dịch kiềm đun nóng được gọi là phản ứng xà phòng hóa.",
+                source: "Câu 203 tài liệu gốc"
+            },
+            {
+                id: 72, originalIndex: 71, topic: "Tính chất hóa học & Điều chế",
+                question: "Phản ứng hóa học giữa carboxylic acid và alcohol được gọi là phản ứng:",
+                options: [
+                    { id: "A", text: "kết hợp." },
+                    { id: "B", text: "ester hóa." },
+                    { id: "C", text: "trùng ngưng." },
+                    { id: "D", text: "trung hòa." }
+                ],
+                correctAnswer: "B",
+                explanation: "Đó là phản ứng ester hóa.",
+                source: "Câu 204 tài liệu gốc"
+            },
+            {
+                id: 73, originalIndex: 72, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester nào sau đây có phản ứng với dung dịch Br2?",
+                options: [
+                    { id: "A", text: "Ethyl acetate." },
+                    { id: "B", text: "Methyl propionate." },
+                    { id: "C", text: "Methyl acetate." },
+                    { id: "D", text: "Methyl acrylate." }
+                ],
+                correctAnswer: "D",
+                explanation: "Methyl acrylate (CH2=CHCOOCH3) có liên kết đôi C=C nên làm mất màu dung dịch Br2.",
+                source: "Câu 215 tài liệu gốc"
+            },
+            {
+                id: 74, originalIndex: 73, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester HCOOCH=CH2 không phản ứng với:",
+                options: [
+                    { id: "A", text: "Dung dịch AgNO3/NH3." },
+                    { id: "B", text: "Na kim loại." },
+                    { id: "C", text: "H2O (xúc tác H2SO4 loãng, t°)." },
+                    { id: "D", text: "Nước bromine." }
+                ],
+                correctAnswer: "B",
+                explanation: "Ester không có nguyên tử H linh động (như nhóm –OH, –COOH) nên không tác dụng với kim loại Na.",
+                source: "Câu 216 tài liệu gốc"
+            },
+            {
+                id: 75, originalIndex: 74, topic: "Lipit & Chất giặt rửa",
+                question: "Thủy phân triolein có công thức (C17H33COO)3C3H5 trong dung dịch NaOH, thu được glycerol và muối X. Công thức của X là:",
+                options: [
+                    { id: "A", text: "C17H35COONa." },
+                    { id: "B", text: "CH3COONa." },
+                    { id: "C", text: "C17H33COONa." },
+                    { id: "D", text: "C2H5COONa." }
+                ],
+                correctAnswer: "C",
+                explanation: "Triolein thủy phân trong NaOH tạo glycerol và sodium oleate (C17H33COONa).",
+                source: "Câu 238 tài liệu gốc"
+            },
+            {
+                id: 76, originalIndex: 75, topic: "Lipit & Chất giặt rửa",
+                question: "Xà phòng có thể chứa chủ yếu chất nào sau đây?",
+                options: [
+                    { id: "A", text: "CH3[CH2]14COONa." },
+                    { id: "B", text: "CH3[CH2]10CH2OSO3Na." },
+                    { id: "C", text: "CH3[CH2]10CH2C6H4SO3Na." },
+                    { id: "D", text: "C3H5(OH)3." }
+                ],
+                correctAnswer: "A",
+                explanation: "Thành phần chính của xà phòng là muối sodium hoặc potassium của acid béo (ví dụ sodium palmitate CH3[CH2]14COONa).",
+                source: "Câu 241 tài liệu gốc"
+            },
+            {
+                id: 77, originalIndex: 76, topic: "Lipit & Chất giặt rửa",
+                question: "Thủy phân chất béo trong môi trường kiềm luôn thu được alcohol có công thức cấu tạo là:",
+                options: [
+                    { id: "A", text: "CH3OH." },
+                    { id: "B", text: "C2H4(OH)2." },
+                    { id: "C", text: "C3H5(OH)3." },
+                    { id: "D", text: "C2H5OH." }
+                ],
+                correctAnswer: "C",
+                explanation: "Chất béo là triester của glycerol nên khi thủy phân luôn thu được glycerol C3H5(OH)3.",
+                source: "Câu 242 tài liệu gốc"
+            },
+            {
+                id: 78, originalIndex: 77, topic: "Lipit & Chất giặt rửa",
+                question: "Sáp ong có thành phần chính là triacontanyl palmitate (C15H31COOC30H61). Ester này thuộc loại:",
+                options: [
+                    { id: "A", text: "không no, đa chức." },
+                    { id: "B", text: "không no, đơn chức." },
+                    { id: "C", text: "no, đơn chức." },
+                    { id: "D", text: "no, đa chức." }
+                ],
+                correctAnswer: "C",
+                explanation: "C15H31– và –C30H61 đều là gốc hydrocarbon no, có 1 nhóm –COO– nên là ester no, đơn chức.",
+                source: "Câu 244 tài liệu gốc"
+            },
+            {
+                id: 79, originalIndex: 78, topic: "Lipit & Chất giặt rửa",
+                question: "Chất béo là các triester (ester ba chức) của ...(1)... với các ...(2)..., gọi chung là các triglyceride.",
+                options: [
+                    { id: "A", text: "ethylene glycol, acid béo." },
+                    { id: "B", text: "glycerol, acid béo." },
+                    { id: "C", text: "glycerol, carboxylic acid." },
+                    { id: "D", text: "ethylene glycol, carboxylic acid." }
+                ],
+                correctAnswer: "B",
+                explanation: "Chất béo là triester của glycerol với các acid béo.",
+                source: "Câu 255 tài liệu gốc"
+            },
+            {
+                id: 80, originalIndex: 79, topic: "Lipit & Chất giặt rửa",
+                question: "Công thức của triolein là:",
+                options: [
+                    { id: "A", text: "(CH3[CH2]14COO)3C3H5." },
+                    { id: "B", text: "(CH3[CH2]7CH=CH[CH2]5COO)3C3H5." },
+                    { id: "C", text: "(CH3[CH2]16COO)3C3H5." },
+                    { id: "D", text: "(CH3[CH2]7CH=CH[CH2]7COO)3C3H5." }
+                ],
+                correctAnswer: "D",
+                explanation: "Oleic acid có công thức CH3[CH2]7CH=CH[CH2]7COOH (C17H33COOH).",
+                source: "Câu 264 tài liệu gốc"
+            },
+            {
+                id: 81, originalIndex: 80, topic: "Lipit & Chất giặt rửa",
+                question: "Chất giặt rửa tổng hợp có ưu điểm nổi bật hơn xà phòng là:",
+                options: [
+                    { id: "A", text: "Dễ sản xuất, thân thiện với môi trường." },
+                    { id: "B", text: "Giá thành thấp, dùng được với nước cứng." },
+                    { id: "C", text: "Lành tính với da, không gây kích ứng khi sử dụng." },
+                    { id: "D", text: "Dễ hòa tan trong nước, dễ bị phân hủy bởi các vi sinh vật." }
+                ],
+                correctAnswer: "B",
+                explanation: "Chất giặt rửa tổng hợp dùng được với nước cứng vì không tạo kết tủa với ion Ca²⁺, Mg²⁺ và có giá thành thấp.",
+                source: "Câu 291 tài liệu gốc"
+            },
+            {
+                id: 82, originalIndex: 81, topic: "Lipit & Chất giặt rửa",
+                question: "Chất giặt rửa thiên nhiên như quả bồ hòn, quả bồ kết có nhược điểm nào sau đây?",
+                options: [
+                    { id: "A", text: "Ít gây ô nhiễm môi trường." },
+                    { id: "B", text: "Giá thành cao, khó sản xuất ở quy mô công nghiệp." },
+                    { id: "C", text: "Gây ô nhiễm môi trường đáng kể." },
+                    { id: "D", text: "Không gây ô nhiễm môi trường." }
+                ],
+                correctAnswer: "B",
+                explanation: "Chất giặt rửa tự nhiên thân thiện môi trường nhưng giá thành cao và khó sản xuất quy mô công nghiệp.",
+                source: "Câu 292 tài liệu gốc"
+            },
+            {
+                id: 83, originalIndex: 82, topic: "Lipit & Chất giặt rửa",
+                question: "Phần phân cực hay phần ưa nước trong chất giặt rửa tổng hợp là:",
+                options: [
+                    { id: "A", text: "nhóm carboxylate -COO-." },
+                    { id: "B", text: "gốc hydrocarbon mạch dài." },
+                    { id: "C", text: "ion Na+." },
+                    { id: "D", text: "nhóm sulfate (-OSO3-), sulfonate (-SO3-)." }
+                ],
+                correctAnswer: "D",
+                explanation: "Đầu ưa nước của chất giặt rửa tổng hợp là nhóm sulfate (–OSO3⁻) hoặc sulfonate (–SO3⁻).",
+                source: "Câu 293 tài liệu gốc"
+            },
+            {
+                id: 84, originalIndex: 83, topic: "Lipit & Chất giặt rửa",
+                question: "Chất béo (CH3[CH2]16COO)3C3H5 có tên là:",
+                options: [
+                    { id: "A", text: "tripalmitin." },
+                    { id: "B", text: "triolein." },
+                    { id: "C", text: "tristearic." },
+                    { id: "D", text: "tristearin." }
+                ],
+                correctAnswer: "D",
+                explanation: "(C17H35COO)3C3H5 là tristearin.",
+                source: "Câu 274 tài liệu gốc"
+            },
+            {
+                id: 85, originalIndex: 84, topic: "Lipit & Chất giặt rửa",
+                question: "Để chuyển hóa dầu mỡ động thực vật thành xà phòng người ta thực hiện quá trình:",
+                options: [
+                    { id: "A", text: "xà phòng hóa dầu mỡ động thực vật." },
+                    { id: "B", text: "làm lạnh dầu mỡ động thực vật." },
+                    { id: "C", text: "oxi hóa dầu mỡ động thực vật ở nhiệt độ cao." },
+                    { id: "D", text: "hydrogen hóa dầu mỡ." }
+                ],
+                correctAnswer: "A",
+                explanation: "Đun nóng dầu mỡ với kiềm đặc gọi là phản ứng xà phòng hóa.",
+                source: "Câu 278 tài liệu gốc"
+            },
+            {
+                id: 86, originalIndex: 85, topic: "Lipit & Chất giặt rửa",
+                question: "Khi ăn nhiều chất béo, chất béo chưa sử dụng được:",
+                options: [
+                    { id: "A", text: "Oxi hóa chậm tạo thành CO2." },
+                    { id: "B", text: "Được máu vận chuyển đến các tế bào." },
+                    { id: "C", text: "Tích lũy vào các mô mỡ." },
+                    { id: "D", text: "Thủy phân thành glycerol và acid béo." }
+                ],
+                correctAnswer: "C",
+                explanation: "Chất béo dư thừa được cơ thể tích lũy trong các mô mỡ.",
+                source: "Câu 279 tài liệu gốc"
+            },
+            {
+                id: 87, originalIndex: 86, topic: "Lipit & Chất giặt rửa",
+                question: "Hãy chọn phát biểu đúng về lipid trong các phát biểu sau đây:",
+                options: [
+                    { id: "A", text: "Lipid là chất béo." },
+                    { id: "B", text: "Lipid là tên gọi chung cho dầu mỡ động, thực vật." },
+                    { id: "C", text: "Lipid là ester của glycerol với các acid béo." },
+                    { id: "D", text: "Lipid là các hợp chất hữu cơ có trong tế bào sống, không tan trong nước, nhưng tan trong dung môi hữu cơ không phân cực. Lipid bao gồm chất béo, sáp, steroid, phospholipid,..." }
+                ],
+                correctAnswer: "D",
+                explanation: "Chất béo chỉ là một loại trong nhóm hợp chất lipid.",
+                source: "Câu 296 tài liệu gốc"
+            },
+            {
+                id: 88, originalIndex: 87, topic: "Lipit & Chất giặt rửa",
+                question: "Palmitic acid là một acid béo có trong mỡ động vật và dầu cọ. Công thức của palmitic acid là:",
+                options: [
+                    { id: "A", text: "C3H5(OH)3." },
+                    { id: "B", text: "CH3COOH." },
+                    { id: "C", text: "C15H31COOH." },
+                    { id: "D", text: "C17H35COOH." }
+                ],
+                correctAnswer: "C",
+                explanation: "Palmitic acid là acid béo no có 16 nguyên tử C: C15H31COOH.",
+                source: "Câu 297 tài liệu gốc"
+            },
+            {
+                id: 89, originalIndex: 88, topic: "Khái niệm & Danh pháp",
+                question: "Ester C6H5COOCH3 có tên gọi là:",
+                options: [
+                    { id: "A", text: "phenyl acetate." },
+                    { id: "B", text: "methyl benzoate." },
+                    { id: "C", text: "ethyl formate." },
+                    { id: "D", text: "methyl methylate." }
+                ],
+                correctAnswer: "B",
+                explanation: "Gốc –CH3 là methyl, gốc C6H5COO– là benzoate → methyl benzoate.",
+                source: "Câu 299 tài liệu gốc"
+            },
+            {
+                id: 90, originalIndex: 89, topic: "Khái niệm & Danh pháp",
+                question: "Benzyl acetate (có mùi hoa nhài) có công thức cấu tạo thu gọn là:",
+                options: [
+                    { id: "A", text: "C2H5COOC6H5." },
+                    { id: "B", text: "CH3COOC6H5." },
+                    { id: "C", text: "CH3COOC2H5." },
+                    { id: "D", text: "CH3COOCH2C6H5." }
+                ],
+                correctAnswer: "D",
+                explanation: "Benzyl acetate là CH3COOCH2C6H5.",
+                source: "Câu 300 tài liệu gốc"
+            },
+
+            // --- BỔ SUNG THÊM CÁC CÂU LÝ THUYẾT TỪ TÀI LIỆU GỐC (PHẦN 3) ---
+            {
+                id: 91, originalIndex: 90, topic: "Khái niệm & Danh pháp",
+                question: "Ester X có công thức cấu tạo CH3CH2COOC2H5. Tên gọi của X là:",
+                options: [
+                    { id: "A", text: "methyl propionate." },
+                    { id: "B", text: "propyl acetate." },
+                    { id: "C", text: "methyl acetate." },
+                    { id: "D", text: "ethyl propionate." }
+                ],
+                correctAnswer: "D",
+                explanation: "Gốc acid là CH3CH2COO– (propionate), gốc alcohol là –C2H5 (ethyl) → ethyl propionate.",
+                source: "Câu 101 tài liệu gốc"
+            },
+            {
+                id: 92, originalIndex: 91, topic: "Khái niệm & Danh pháp",
+                question: "Ethyl butanoate là ester có mùi thơm đặc trưng của hoa nhài (theo đề bài gốc). Công thức cấu tạo của ethyl butanoate là:",
+                options: [
+                    { id: "A", text: "CH3CH2CH2COOC2H5." },
+                    { id: "B", text: "CH3COOCH3." },
+                    { id: "C", text: "CH3COOC2H5." },
+                    { id: "D", text: "(CH3)2CHCOOC2H5." }
+                ],
+                correctAnswer: "A",
+                explanation: "Butanoate là gốc CH3CH2CH2COO–, ethyl là –C2H5.",
+                source: "Câu 103 tài liệu gốc"
+            },
+            {
+                id: 93, originalIndex: 92, topic: "Khái niệm & Danh pháp",
+                question: "Ester nào sau đây có công thức cấu tạo CH3COOC6H5?",
+                options: [
+                    { id: "A", text: "Phenyl methanoate." },
+                    { id: "B", text: "Phenyl ethanoate." },
+                    { id: "C", text: "Benzyl ethanoate." },
+                    { id: "D", text: "Benzyl acetate." }
+                ],
+                correctAnswer: "B",
+                explanation: "CH3COO– là ethanoate (acetate), –C6H5 là phenyl → phenyl ethanoate.",
+                source: "Câu 107 tài liệu gốc"
+            },
+            {
+                id: 94, originalIndex: 93, topic: "Khái niệm & Danh pháp",
+                question: "Chất X có công thức cấu tạo CH2=C(CH3)COOCH3. Tên gọi của X là:",
+                options: [
+                    { id: "A", text: "Methyl acrylate." },
+                    { id: "B", text: "Methyl propionate." },
+                    { id: "C", text: "Allyl acetate." },
+                    { id: "D", text: "Methyl methacrylate." }
+                ],
+                correctAnswer: "D",
+                explanation: "CH2=C(CH3)COO– là methacrylate, –CH3 là methyl → methyl methacrylate.",
+                source: "Câu 109 tài liệu gốc"
+            },
+            {
+                id: 95, originalIndex: 94, topic: "Khái niệm & Danh pháp",
+                question: "Tên gọi của CH2=CHCOOC6H5 là:",
+                options: [
+                    { id: "A", text: "Phenyl propionate." },
+                    { id: "B", text: "Benzyl acrylate." },
+                    { id: "C", text: "Phenyl acrylate." },
+                    { id: "D", text: "Phenyl methacrylate." }
+                ],
+                correctAnswer: "C",
+                explanation: "CH2=CHCOO– là acrylate, –C6H5 là phenyl → phenyl acrylate.",
+                source: "Câu 110 tài liệu gốc"
+            },
+            {
+                id: 96, originalIndex: 95, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester X có công thức phân tử C4H8O2. Thủy phân X trong dung dịch H2SO4 loãng, đun nóng, thu được sản phẩm gồm ethyl alcohol và chất hữu cơ Y. Công thức của Y là:",
+                options: [
+                    { id: "A", text: "CH3OH." },
+                    { id: "B", text: "C2H5COOH." },
+                    { id: "C", text: "CH3COOH." },
+                    { id: "D", text: "HCOOH." }
+                ],
+                correctAnswer: "C",
+                explanation: "X là CH3COOC2H5 → thủy phân thu được CH3COOH và C2H5OH.",
+                source: "Câu 131 tài liệu gốc"
+            },
+            {
+                id: 97, originalIndex: 96, topic: "Tính chất hóa học & Điều chế",
+                question: "Chất X có công thức phân tử C4H8O2. Cho X tác dụng với dung dịch NaOH đun nóng, thu được chất Y có công thức phân tử C3H5O2Na. X có công thức cấu tạo là:",
+                options: [
+                    { id: "A", text: "HCOOCH2CH2CH3." },
+                    { id: "B", text: "HCOOCH(CH3)2." },
+                    { id: "C", text: "CH3COOC2H5." },
+                    { id: "D", text: "C2H5COOCH3." }
+                ],
+                correctAnswer: "D",
+                explanation: "Y là C2H5COONa (C3H5O2Na) nên X là C2H5COOCH3.",
+                source: "Câu 134 tài liệu gốc"
+            },
+            {
+                id: 98, originalIndex: 97, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester nào sau đây khi phản ứng với dd NaOH dư, đun nóng không tạo ra hai muối?",
+                options: [
+                    { id: "A", text: "C6H5COOC6H5 (phenyl benzoate)." },
+                    { id: "B", text: "CH3COO-[CH2]2-OOCCH2CH3." },
+                    { id: "C", text: "CH3OOC-COOCH3." },
+                    { id: "D", text: "CH3COOC6H5 (phenyl acetate)." }
+                ],
+                correctAnswer: "C",
+                explanation: "CH3OOC-COOCH3 (dimethyl oxalate) thủy phân tạo 1 muối (COONa)2 và 1 alcohol CH3OH.",
+                source: "Câu 139 tài liệu gốc"
+            },
+            {
+                id: 99, originalIndex: 98, topic: "Tính chất hóa học & Điều chế",
+                question: "Một ester có công thức phân tử C4H6O2, khi thuỷ phân trong môi trường acid thu được acetaldehyde. Công thức cấu tạo thu gọn của ester đó là:",
+                options: [
+                    { id: "A", text: "CH2=CHCOOCH3." },
+                    { id: "B", text: "CH3COOCH=CH2." },
+                    { id: "C", text: "HCOOC(CH3)=CH2." },
+                    { id: "D", text: "HCOOCH=CH-CH3." }
+                ],
+                correctAnswer: "B",
+                explanation: "CH3COOCH=CH2 thủy phân tạo CH3COOH và CH2=CHOH (chuyển hóa thành CH3CHO).",
+                source: "Câu 142 tài liệu gốc"
+            },
+            {
+                id: 100, originalIndex: 99, topic: "Tính chất hóa học & Điều chế",
+                question: "Thủy phân hoàn toàn ester X trong môi trường acid thu được ethanoic acid và acetaldehyde. Công thức phân tử của X là:",
+                options: [
+                    { id: "A", text: "C3H4O2." },
+                    { id: "B", text: "C4H8O2." },
+                    { id: "C", text: "C4H6O2." },
+                    { id: "D", text: "C5H8O2." }
+                ],
+                correctAnswer: "C",
+                explanation: "X là CH3COOCH=CH2 có công thức phân tử C4H6O2.",
+                source: "Câu 144 tài liệu gốc"
+            },
+            {
+                id: 101, originalIndex: 100, topic: "Tính chất hóa học & Điều chế",
+                question: "Thủy phân hoàn toàn ester có công thức CH3COOCH2COOC2H5 trong dung dịch KOH, thu được sản phẩm gồm:",
+                options: [
+                    { id: "A", text: "CH3COOH, HOCH2COOH, C2H5OH." },
+                    { id: "B", text: "CH3COOK, HOCH2COOK, C2H5OH." },
+                    { id: "C", text: "C2H5COOK, HOCH2COOK, CH3OH." },
+                    { id: "D", text: "C2H5COOK, CH3COOK, C2H5OH." }
+                ],
+                correctAnswer: "B",
+                explanation: "Thủy phân 2 nhóm ester tạo CH3COOK, HOCH2COOK và C2H5OH.",
+                source: "Câu 146 tài liệu gốc"
+            },
+            {
+                id: 102, originalIndex: 101, topic: "Tính chất hóa học & Điều chế",
+                question: "Một ester có công thức phân tử là C4H6O2 khi thủy phân trong môi trường acid thu được dimethyl ketone. Công thức cấu tạo thu gọn của ester là:",
+                options: [
+                    { id: "A", text: "HCOOCH=CHCH3." },
+                    { id: "B", text: "CH3COOCH=CH2." },
+                    { id: "C", text: "HCOOC(CH3)=CH2." },
+                    { id: "D", text: "CH2=CHCOOCH3." }
+                ],
+                correctAnswer: "C",
+                explanation: "HCOOC(CH3)=CH2 thủy phân tạo HCOOH và CH3COCH3 (dimethyl ketone / acetone).",
+                source: "Câu 148 tài liệu gốc"
+            },
+            {
+                id: 103, originalIndex: 102, topic: "Khái niệm & Danh pháp",
+                question: "Methyl acrylate là một chất kích thích mạnh. Ester này có công thức cấu tạo thu gọn là:",
+                options: [
+                    { id: "A", text: "CH3COOC2H5." },
+                    { id: "B", text: "CH3COOCH3." },
+                    { id: "C", text: "C2H5COOCH3." },
+                    { id: "D", text: "CH2=CHCOOCH3." }
+                ],
+                correctAnswer: "D",
+                explanation: "Methyl acrylate có công thức CH2=CHCOOCH3.",
+                source: "Câu 149 tài liệu gốc"
+            },
+            {
+                id: 104, originalIndex: 103, topic: "Tính chất hóa học & Điều chế",
+                question: "Thủy phân ester X trong dung dịch acid, thu được CH3COOH và CH3OH. Công thức cấu tạo của X là:",
+                options: [
+                    { id: "A", text: "HCOOC2H5." },
+                    { id: "B", text: "CH3COOC2H5." },
+                    { id: "C", text: "C2H5COOCH3." },
+                    { id: "D", text: "CH3COOCH3." }
+                ],
+                correctAnswer: "D",
+                explanation: "CH3COOH + CH3OH ⇄ CH3COOCH3 + H2O.",
+                source: "Câu 151 tài liệu gốc"
+            },
+            {
+                id: 105, originalIndex: 104, topic: "Tính chất hóa học & Điều chế",
+                question: "Khi đun nóng chất X có công thức phân tử C3H6O2 với dung dịch NaOH thu được CH3COONa. Công thức cấu tạo của X là:",
+                options: [
+                    { id: "A", text: "CH3COOC2H5." },
+                    { id: "B", text: "HCOOC2H5." },
+                    { id: "C", text: "CH3COOCH3." },
+                    { id: "D", text: "C2H5COOH." }
+                ],
+                correctAnswer: "C",
+                explanation: "CH3COOCH3 + NaOH → CH3COONa + CH3OH.",
+                source: "Câu 154 tài liệu gốc"
+            },
+            {
+                id: 106, originalIndex: 105, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester được tạo thành từ CH3COOH và C2H5OH có công thức cấu tạo là:",
+                options: [
+                    { id: "A", text: "CH3COOCH3." },
+                    { id: "B", text: "CH3COOC2H5." },
+                    { id: "C", text: "C2H5COOCH3." },
+                    { id: "D", text: "HCOOC2H5." }
+                ],
+                correctAnswer: "B",
+                explanation: "Ethyl acetate có công thức CH3COOC2H5.",
+                source: "Câu 156 tài liệu gốc"
+            },
+            {
+                id: 107, originalIndex: 106, topic: "Khái niệm & Danh pháp",
+                question: "Một hợp chất hữu cơ X đơn chức có công thức phân tử là C3H6O2. X không tác dụng với kim loại Na nhưng tác dụng được với dung dịch NaOH khi đun nóng. Chất X thuộc dãy đồng đẳng của loại hợp chất nào?",
+                options: [
+                    { id: "A", text: "Alcohol." },
+                    { id: "B", text: "Ester." },
+                    { id: "C", text: "Aldehyde." },
+                    { id: "D", text: "Carboxylic acid." }
+                ],
+                correctAnswer: "B",
+                explanation: "Không phản ứng với Na nhưng thủy phân trong NaOH là đặc trưng của ester.",
+                source: "Câu 157 tài liệu gốc"
+            },
+            {
+                id: 108, originalIndex: 107, topic: "Tính chất hóa học & Điều chế",
+                question: "Thuỷ phân ester X trong môi trường kiềm, thu được sodium acetate và ethyl alcohol. Công thức của X là:",
+                options: [
+                    { id: "A", text: "C2H3COOC2H5." },
+                    { id: "B", text: "C2H5COOCH3." },
+                    { id: "C", text: "CH3COOC2H5." },
+                    { id: "D", text: "CH3COOCH3." }
+                ],
+                correctAnswer: "C",
+                explanation: "CH3COOC2H5 + NaOH → CH3COONa + C2H5OH.",
+                source: "Câu 160 tài liệu gốc"
+            },
+            {
+                id: 109, originalIndex: 108, topic: "Tính chất hóa học & Điều chế",
+                question: "Ester X được tạo bởi ethyl alcohol và formic acid. Công thức của X là:",
+                options: [
+                    { id: "A", text: "HCOOCH3." },
+                    { id: "B", text: "CH3COOC2H5." },
+                    { id: "C", text: "HCOOC2H5." },
+                    { id: "D", text: "CH3COOCH3." }
+                ],
+                correctAnswer: "C",
+                explanation: "HCOOH + C2H5OH ⇄ HCOOC2H5 + H2O.",
+                source: "Câu 161 tài liệu gốc"
+            },
+            {
+                id: 110, originalIndex: 109, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Một người thợ sơn cần lựa chọn một dung môi dễ bay hơi và có độ phân cực kém. Người thợ sơn nên chọn chất nào sau đây?",
+                options: [
+                    { id: "A", text: "Isoamyl acetate." },
+                    { id: "B", text: "Nước." },
+                    { id: "C", text: "Acetic acid." },
+                    { id: "D", text: "Ethyl alcohol." }
+                ],
+                correctAnswer: "A",
+                explanation: "Ester như isoamyl acetate dễ bay hơi và kém phân cực, thường dùng làm dung môi sơn.",
+                source: "Câu 167 tài liệu gốc"
+            },
+            {
+                id: 111, originalIndex: 110, topic: "Tính chất hóa học & Điều chế",
+                question: "Tổng hợp ethyl acetate trong phòng thí nghiệm từ nhóm hóa chất nào sau đây sẽ đạt hiệu quả cao nhất?",
+                options: [
+                    { id: "A", text: "Acetic acid nguyên chất; cồn 90°; dung dịch H2SO4 98%." },
+                    { id: "B", text: "Dung dịch CH3COOH 5%; ethanol nguyên chất, dung dịch H2SO4 98%." },
+                    { id: "C", text: "Acetic acid nguyên chất; cồn 96°, dung dịch HCl 36,5%." },
+                    { id: "D", text: "Acetic acid nguyên chất; ethanol nguyên chất, dung dịch H2SO4 98%." }
+                ],
+                correctAnswer: "D",
+                explanation: "Dùng chất phản ứng nguyên chất và H2SO4 đặc giúp hạn chế nước, dịch chuyển cân bằng theo chiều thuận.",
+                source: "Câu 168 tài liệu gốc"
+            },
+            {
+                id: 112, originalIndex: 111, topic: "Tính chất hóa học & Điều chế",
+                question: "Đun nóng ester CH3COOC6H5 (phenyl acetate) với lượng dư dung dịch NaOH, thu được các sản phẩm hữu cơ là:",
+                options: [
+                    { id: "A", text: "CH3OH và C6H5ONa." },
+                    { id: "B", text: "CH3COOH và C6H5ONa." },
+                    { id: "C", text: "CH3COOH và C6H5OH." },
+                    { id: "D", text: "CH3COONa và C6H5ONa." }
+                ],
+                correctAnswer: "D",
+                explanation: "Ester của phenol tác dụng với NaOH dư tạo 2 muối CH3COONa và C6H5ONa.",
+                source: "Câu 174 tài liệu gốc"
+            },
+            {
+                id: 113, originalIndex: 112, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Một số ester được dùng làm hương liệu, mĩ phẩm, bột giặt là nhờ các ester:",
+                options: [
+                    { id: "A", text: "Là chất lỏng dễ bay hơi." },
+                    { id: "B", text: "Có thể bay hơi nhanh sau khi sử dụng." },
+                    { id: "C", text: "Có mùi thơm, an toàn với người." },
+                    { id: "D", text: "Đều có nguồn gốc từ thiên nhiên." }
+                ],
+                correctAnswer: "C",
+                explanation: "Nhiều ester có mùi thơm dễ chịu và an toàn nên dùng làm hương liệu, mĩ phẩm.",
+                source: "Câu 187 tài liệu gốc"
+            },
+            {
+                id: 114, originalIndex: 113, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Isoamyl acetate là ester có mùi thơm của chuối chín. Công thức của isoamyl acetate là:",
+                options: [
+                    { id: "A", text: "C2H5COOC2H5." },
+                    { id: "B", text: "CH3COOCH2CH2CH(CH3)2." },
+                    { id: "C", text: "CH3COOCH3." },
+                    { id: "D", text: "HCOOCH2CH2CH(CH3)2." }
+                ],
+                correctAnswer: "B",
+                explanation: "Isoamyl acetate là CH3COOCH2CH2CH(CH3)2.",
+                source: "Câu 189 tài liệu gốc"
+            },
+            {
+                id: 115, originalIndex: 114, topic: "Tính chất vật lí & Ứng dụng",
+                question: "Ester có mùi thơm của hoa nhài là:",
+                options: [
+                    { id: "A", text: "ethyl acetate." },
+                    { id: "B", text: "benzyl acetate." },
+                    { id: "C", text: "geranyl acetate." },
+                    { id: "D", text: "isoamyl acetate." }
+                ],
+                correctAnswer: "B",
+                explanation: "Benzyl acetate có mùi thơm hoa nhài.",
+                source: "Câu 190 tài liệu gốc"
+            },
+            {
+                id: 116, originalIndex: 115, topic: "Tính chất hóa học & Điều chế",
+                question: "Thủy phân ethyl propanoate trong dung dịch NaOH dư, đun nóng thu được muối có công thức là:",
+                options: [
+                    { id: "A", text: "C2H5OH." },
+                    { id: "B", text: "CH3CH2COONa." },
+                    { id: "C", text: "CH3COONa." },
+                    { id: "D", text: "CH3CH2CH2COONa." }
+                ],
+                correctAnswer: "B",
+                explanation: "C2H5COOC2H5 + NaOH → C2H5COONa + C2H5OH.",
+                source: "Câu 209 tài liệu gốc"
+            },
+            {
+                id: 117, originalIndex: 116, topic: "Khái niệm & Danh pháp",
+                question: "Methyl acetate có công thức cấu tạo thu gọn là:",
+                options: [
+                    { id: "A", text: "CH3COOC2H5." },
+                    { id: "B", text: "CH3COOCH3." },
+                    { id: "C", text: "C2H5COOCH3." },
+                    { id: "D", text: "CH2=CHCOOCH3." }
+                ],
+                correctAnswer: "B",
+                explanation: "Methyl acetate là CH3COOCH3.",
+                source: "Câu 239 tài liệu gốc"
+            },
+            {
+                id: 118, originalIndex: 117, topic: "Tính chất hóa học & Điều chế",
+                question: "Thủy phân hoàn toàn methyl propionate trong dung dịch NaOH, sản phẩm thu được là:",
+                options: [
+                    { id: "A", text: "CH3CH2COONa và CH3CH2OH." },
+                    { id: "B", text: "CH3COONa và CH3CH2OH." },
+                    { id: "C", text: "CH3CH2COOH và CH3OH." },
+                    { id: "D", text: "CH3CH2COONa và CH3OH." }
+                ],
+                correctAnswer: "D",
+                explanation: "CH3CH2COOCH3 + NaOH → CH3CH2COONa + CH3OH.",
+                source: "Câu 277 tài liệu gốc"
+            },
+            {
+                id: 119, originalIndex: 118, topic: "Lipit & Chất giặt rửa",
+                question: "So với các acid và alcohol có phân tử khối tương đương thì ester có nhiệt độ sôi:",
+                options: [
+                    { id: "A", text: "Thấp hơn do phân tử ester không tạo liên kết hydrogen với nước." },
+                    { id: "B", text: "Thấp hơn do giữa các phân tử ester không có liên kết hydrogen." },
+                    { id: "C", text: "Cao hơn do phân tử ester tạo liên kết hydrogen với nước." },
+                    { id: "D", text: "Cao hơn do giữa các phân tử ester có liên kết hydrogen bền vững." }
+                ],
+                correctAnswer: "B",
+                explanation: "Giữa các phân tử ester không có liên kết hydrogen liên phân tử.",
+                source: "Câu 290 tài liệu gốc"
+            },
+            {
+                id: 120, originalIndex: 119, topic: "Lipit & Chất giặt rửa",
+                question: "Nhận định nào sau đây đúng về phân loại lipid và chất béo?",
+                options: [
+                    { id: "A", text: "Lipid là một loại chất béo." },
+                    { id: "B", text: "Chất béo là các chất lỏng." },
+                    { id: "C", text: "Phản ứng thủy phân chất béo trong môi trường kiềm là thuận nghịch." },
+                    { id: "D", text: "Lipid gồm chất béo, sáp, steroid, phospholipid,... và chất béo là thành phần chính của dầu mỡ động, thực vật." }
+                ],
+                correctAnswer: "D",
+                explanation: "Theo tài liệu gốc (câu 298), các nhận định (2), (4), (6) đúng.",
+                source: "Câu 298 tài liệu gốc"
+            }
+        ];
+
+        /* =====================================================================
+         * 2. QUẢN LÝ TRẠNG THÁI (STATE MANAGEMENT)
+         * ===================================================================== */
+        const STATE = {
+            currentView: 'home',       // 'home' | 'quiz' | 'result'
+            mode: null,                // 1 | 2 | 3 | 4 | 5
+            partIndex: 0,              // 0 (Phần 1) | 1 (Phần 2)
+            questions: [],             // Mảng câu hỏi đã chuẩn bị cho lượt hiện tại
+            answers: {},               // { [questionId]: "A" | "B" | "C" | "D" }
+            currentIndex: 0,           // Index câu hiện tại
+            isSubmitted: false,        // Dành cho Chế độ 1 (đã nộp bài chưa)
+            mode5LastIds: []           // Lưu ID 30 câu lượt gần nhất của Chế độ 5
+        };
+
+        const MODE_NAMES = {
+            1: "Chế độ 1: Thi trắc nghiệm",
+            2: "Chế độ 2: Luyện tập toàn bộ",
+            3: "Chế độ 3: Luyện tập nhanh (20 câu)",
+            4: "Chế độ 4: Theo thứ tự gốc",
+            5: "Chế độ 5: Ngẫu nhiên 30 câu đa dạng"
+        };
+
+        /* =====================================================================
+         * 3. HÀM TIỆN ÍCH (UTILITIES)
+         * ===================================================================== */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Tạo bản sao sâu của câu hỏi và tùy chọn trộn phương án A/B/C/D
+        function prepareQuestionCopy(q, shuffleOptions) {
+            const clonedOptions = q.options.map(opt => ({ ...opt }));
+            if (!shuffleOptions) {
+                return {
+                    ...q,
+                    displayOptions: clonedOptions,
+                    displayCorrectId: q.correctAnswer
+                };
+            }
+            const shuffled = shuffleArray(clonedOptions);
+            const labels = ["A", "B", "C", "D"];
+            let newCorrectId = q.correctAnswer;
+            const displayOptions = shuffled.map((opt, idx) => {
+                const newLabel = labels[idx];
+                if (opt.id === q.correctAnswer) {
+                    newCorrectId = newLabel;
+                }
+                return {
+                    id: newLabel,
+                    originalId: opt.id,
+                    text: opt.text
+                };
+            });
+            return {
+                ...q,
+                displayOptions,
+                displayCorrectId: newCorrectId
+            };
+        }
+
+        // Thuật toán chọn 30 câu cho Chế độ 5: Phân bổ đều theo chủ đề + tránh lặp lại
+        function pickMode5Questions() {
+            const groups = {};
+            QUESTION_BANK.forEach(q => {
+                if (!groups[q.topic]) groups[q.topic] = [];
+                groups[q.topic].push(q);
+            });
+
+            const topics = Object.keys(groups);
+            const totalBank = QUESTION_BANK.length;
+            const targetTotal = 30;
+            let selected = [];
+
+            // Phân bổ tỷ lệ theo từng chủ đề
+            const quotas = topics.map(t => {
+                const exact = (groups[t].length / totalBank) * targetTotal;
+                return { topic: t, count: Math.floor(exact), remainder: exact - Math.floor(exact) };
+            });
+
+            let currentSum = quotas.reduce((s, item) => s + item.count, 0);
+            quotas.sort((a, b) => b.remainder - a.remainder);
+            let i = 0;
+            while (currentSum < targetTotal) {
+                quotas[i % quotas.length].count++;
+                currentSum++;
+                i++;
+            }
+
+            // Chọn ngẫu nhiên trong từng chủ đề, ưu tiên câu chưa có trong lượt trước
+            quotas.forEach(quota => {
+                const pool = groups[quota.topic];
+                const unseen = shuffleArray(pool.filter(q => !STATE.mode5LastIds.includes(q.id)));
+                const seen = shuffleArray(pool.filter(q => STATE.mode5LastIds.includes(q.id)));
+                const combined = [...unseen, ...seen];
+                selected.push(...combined.slice(0, quota.count));
+            });
+
+            STATE.mode5LastIds = selected.map(q => q.id);
+            const infoEl = document.getElementById('mode5-history-info');
+            if (infoEl) {
+                infoEl.textContent = `Đã ghi nhớ ${STATE.mode5LastIds.length} câu ở lượt trước để hạn chế lặp lại.`;
+            }
+            return shuffleArray(selected);
+        }
+
+        /* =====================================================================
+         * 4. ĐIỀU HƯỚNG & QUẢN LÝ MÀN HÌNH
+         * ===================================================================== */
+        function switchView(viewName) {
+            STATE.currentView = viewName;
+            document.getElementById('view-home').classList.toggle('hidden', viewName !== 'home');
+            document.getElementById('view-quiz').classList.toggle('hidden', viewName !== 'quiz');
+            document.getElementById('view-result').classList.toggle('hidden', viewName !== 'result');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-50', 'text-indigo-700');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`nav-${viewName}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-indigo-50', 'text-indigo-700');
+                activeBtn.classList.remove('text-slate-600');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function requestNavigation(targetView, scrollToModes = false) {
+            if (targetView === 'quiz' && STATE.questions.length === 0) {
+                switchView('home');
+                document.getElementById('modes-section').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            if (targetView === 'result' && STATE.questions.length === 0) {
+                switchView('home');
+                return;
+            }
+            if (STATE.currentView === 'quiz' && targetView === 'home' && !STATE.isSubmitted && Object.keys(STATE.answers).length > 0) {
+                showConfirmModal(
+                    "Rời khỏi bài làm?",
+                    "Bạn đang làm bài. Nếu quay về trang chủ, tiến trình hiện tại có thể bị thay đổi khi chọn chế độ mới. Bạn vẫn muốn thoát?",
+                    () => {
+                        switchView('home');
+                        if (scrollToModes) {
+                            document.getElementById('modes-section').scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                );
+                return;
+            }
+            switchView(targetView);
+            if (targetView === 'home' && scrollToModes) {
+                setTimeout(() => document.getElementById('modes-section').scrollIntoView({ behavior: 'smooth' }), 100);
+            }
+            if (targetView === 'result') {
+                renderResultView();
+            }
+        }
+
+        /* =====================================================================
+         * 5. KHỞI TẠO & CHẠY BÀI TRẮC NGHIỆM
+         * ===================================================================== */
+        function startQuiz(mode, partIndex = 0) {
+            const allowShuffleOpts = document.getElementById('toggle-shuffle-options').checked;
+            const shouldShuffleOptions = (mode !== 4) && allowShuffleOpts;
+
+            STATE.mode = mode;
+            STATE.partIndex = partIndex;
+            STATE.answers = {};
+            STATE.currentIndex = 0;
+            STATE.isSubmitted = false;
+
+            let rawList = [];
+            if (mode === 1 || mode === 2 || mode === 4) {
+                const start = partIndex * 45;
+                const end = Math.min(start + 45, QUESTION_BANK.length);
+                rawList = QUESTION_BANK.slice(start, end);
+                if (rawList.length === 0) rawList = QUESTION_BANK.slice(0, Math.min(45, QUESTION_BANK.length));
+                if (mode === 1 || mode === 2) {
+                    rawList = shuffleArray(rawList);
+                }
+            } else if (mode === 3) {
+                rawList = shuffleArray(QUESTION_BANK).slice(0, 20);
+            } else if (mode === 5) {
+                rawList = pickMode5Questions();
+            }
+
+            STATE.questions = rawList.map(q => prepareQuestionCopy(q, shouldShuffleOptions));
+            switchView('quiz');
+            renderCurrentQuestion();
+            renderPalette();
+        }
+
+        function restartCurrentMode() {
+            startQuiz(STATE.mode, STATE.partIndex);
+        }
+
+        function renderCurrentQuestion() {
+            const q = STATE.questions[STATE.currentIndex];
+            if (!q) return;
+
+            const total = STATE.questions.length;
+            const answeredCount = Object.keys(STATE.answers).length;
+            const partText = (STATE.mode === 1 || STATE.mode === 2 || STATE.mode === 4) ? ` • Phần ${STATE.partIndex + 1}` : '';
+
+            document.getElementById('quiz-mode-badge').textContent = MODE_NAMES[STATE.mode] + partText;
+            document.getElementById('quiz-progress-text').textContent = `Câu ${STATE.currentIndex + 1} / ${total}`;
+            document.getElementById('stat-answered').textContent = answeredCount;
+            document.getElementById('stat-unanswered').textContent = total - answeredCount;
+            document.getElementById('quiz-progress-bar').style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+            document.getElementById('question-topic-badge').textContent = q.topic;
+            document.getElementById('question-source-ref').textContent = `Nguồn: ${q.source}`;
+            document.getElementById('question-text').textContent = `Câu ${STATE.currentIndex + 1}: ${q.question}`;
+
+            const userChoice = STATE.answers[q.id];
+            const isInstantMode = (STATE.mode !== 1);
+            const showFeedback = (isInstantMode && !!userChoice) || (STATE.mode === 1 && STATE.isSubmitted);
+            const isLocked = showFeedback;
+
+            // Render 4 phương án
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.displayOptions.forEach(opt => {
+                const isSelected = userChoice === opt.id;
+                const isCorrectOpt = opt.id === q.displayCorrectId;
+
+                let btnClasses = "w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3 ";
+                let badgeClasses = "w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 ";
+
+                if (!showFeedback) {
+                    if (isSelected) {
+                        btnClasses += "border-indigo-600 bg-indigo-50/70 text-indigo-900 shadow-sm";
+                        badgeClasses += "bg-indigo-600 text-white";
+                    } else {
+                        btnClasses += "border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-700";
+                        badgeClasses += "bg-slate-100 text-slate-600";
+                    }
+                } else {
+                    if (isCorrectOpt) {
+                        btnClasses += "border-emerald-500 bg-emerald-50 text-emerald-900";
+                        badgeClasses += "bg-emerald-600 text-white";
+                    } else if (isSelected && !isCorrectOpt) {
+                        btnClasses += "border-rose-500 bg-rose-50 text-rose-900";
+                        badgeClasses += "bg-rose-600 text-white";
+                    } else {
+                        btnClasses += "border-slate-200 bg-slate-50/50 text-slate-500 opacity-75";
+                        badgeClasses += "bg-slate-200 text-slate-500";
+                    }
+                }
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = btnClasses;
+                btn.disabled = isLocked;
+                btn.onclick = () => selectAnswer(q.id, opt.id);
+
+                let iconHtml = '';
+                if (showFeedback) {
+                    if (isCorrectOpt) iconHtml = '<i class="ph-fill ph-check-circle text-emerald-600 text-xl ml-auto shrink-0"></i>';
+                    else if (isSelected) iconHtml = '<i class="ph-fill ph-x-circle text-rose-600 text-xl ml-auto shrink-0"></i>';
+                }
+
+                btn.innerHTML = `
+                    <span class="${badgeClasses}">${opt.id}</span>
+                    <span class="font-medium leading-snug pt-0.5">${opt.text}</span>
+                    ${iconHtml}
+                `;
+                container.appendChild(btn);
+            });
+
+            // Hiển thị lời giải thích
+            const expBox = document.getElementById('explanation-box');
+            if (showFeedback) {
+                expBox.classList.remove('hidden');
+                const header = document.getElementById('explanation-header');
+                const text = document.getElementById('explanation-text');
+                const optExp = document.getElementById('option-explanations');
+
+                if (!userChoice) {
+                    expBox.className = "rounded-xl p-4 sm:p-5 border border-amber-200 bg-amber-50 text-sm space-y-2 animate-fade-in-up";
+                    header.className = "font-bold flex items-center gap-2 text-base text-amber-800";
+                    header.innerHTML = `<i class="ph-fill ph-warning-circle"></i> Bạn chưa trả lời câu này. Đáp án đúng là: ${q.displayCorrectId}`;
+                } else if (userChoice === q.displayCorrectId) {
+                    expBox.className = "rounded-xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50 text-sm space-y-2 animate-fade-in-up";
+                    header.className = "font-bold flex items-center gap-2 text-base text-emerald-800";
+                    header.innerHTML = `<i class="ph-fill ph-check-circle"></i> Chính xác! Đáp án đúng là ${q.displayCorrectId}`;
+                } else {
+                    expBox.className = "rounded-xl p-4 sm:p-5 border border-rose-200 bg-rose-50 text-sm space-y-2 animate-fade-in-up";
+                    header.className = "font-bold flex items-center gap-2 text-base text-rose-800";
+                    header.innerHTML = `<i class="ph-fill ph-x-circle"></i> Chưa chính xác! Bạn chọn ${userChoice}, đáp án đúng là ${q.displayCorrectId}`;
+                }
+                text.textContent = `Giải thích: ${q.explanation}`;
+                optExp.innerHTML = `<span class="italic text-slate-500">Nguồn đối chiếu: ${q.source} trong tài liệu 300 câu lý thuyết Ester - Lipit.</span>`;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Cập nhật nút điều hướng
+            document.getElementById('btn-prev').disabled = STATE.currentIndex === 0;
+            document.getElementById('btn-next').disabled = STATE.currentIndex === total - 1;
+
+            const btnSubmit = document.getElementById('btn-submit-exam');
+            const btnSheet = document.getElementById('btn-view-sheet');
+            const btnFinish = document.getElementById('btn-finish-practice');
+
+            btnSubmit.classList.toggle('hidden', !(STATE.mode === 1 && !STATE.isSubmitted));
+            btnSheet.classList.toggle('hidden', !(STATE.mode === 1 && STATE.isSubmitted));
+            btnFinish.classList.toggle('hidden', !(STATE.mode !== 1 && (STATE.currentIndex === total - 1 || answeredCount === total)));
+
+            renderPalette();
+        }
+
+        function selectAnswer(questionId, optionId) {
+            if (STATE.mode === 1 && STATE.isSubmitted) return;
+            if (STATE.mode !== 1 && STATE.answers[questionId]) return; // Khóa đáp án ở chế độ 2,3,4,5
+
+            STATE.answers[questionId] = optionId;
+            renderCurrentQuestion();
+        }
+
+        function prevQuestion() {
+            if (STATE.currentIndex > 0) {
+                STATE.currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (STATE.currentIndex < STATE.questions.length - 1) {
+                STATE.currentIndex++;
+                renderCurrentQuestion();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            STATE.currentIndex = idx;
+            renderCurrentQuestion();
+            if (window.innerWidth < 1024) {
+                document.getElementById('question-card').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function renderPalette() {
+            const palette = document.getElementById('question-palette');
+            palette.innerHTML = '';
+
+            STATE.questions.forEach((q, idx) => {
+                const userChoice = STATE.answers[q.id];
+                const isCurrent = idx === STATE.currentIndex;
+                const showResult = (STATE.mode !== 1 && !!userChoice) || (STATE.mode === 1 && STATE.isSubmitted);
+
+                let cls = "h-10 rounded-lg font-bold text-sm transition-all flex items-center justify-center border ";
+                if (isCurrent) {
+                    cls += "ring-2 ring-indigo-500 ring-offset-1 ";
+                }
+
+                if (!showResult) {
+                    if (userChoice) {
+                        cls += "bg-indigo-600 text-white border-indigo-600";
+                    } else {
+                        cls += "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+                    }
+                } else {
+                    if (!userChoice) {
+                        cls += "bg-amber-100 text-amber-800 border-amber-300";
+                    } else if (userChoice === q.displayCorrectId) {
+                        cls += "bg-emerald-500 text-white border-emerald-500";
+                    } else {
+                        cls += "bg-rose-500 text-white border-rose-500";
+                    }
+                }
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = cls;
+                btn.textContent = idx + 1;
+                btn.onclick = () => jumpToQuestion(idx);
+                palette.appendChild(btn);
+            });
+        }
+
+        function toggleQuestionPalette() {
+            const el = document.getElementById('question-palette-wrapper');
+            el.classList.toggle('hidden');
+        }
+
+        /* =====================================================================
+         * 6. NỘP BÀI, CHẤM ĐIỂM & HIỂN THỊ KẾT QUẢ
+         * ===================================================================== */
+        function confirmSubmitExam() {
+            const total = STATE.questions.length;
+            const answered = Object.keys(STATE.answers).length;
+            const unanswered = total - answered;
+
+            showConfirmModal(
+                "Xác nhận nộp bài",
+                `Tổng số câu hỏi: ${total}\nĐã trả lời: ${answered} câu\nChưa trả lời: ${unanswered} câu.\n\nSau khi nộp bài, bạn không thể thay đổi đáp án. Bạn có chắc chắn muốn nộp bài không?`,
+                () => {
+                    STATE.isSubmitted = true;
+                    showResults();
+                }
+            );
+        }
+
+        function calculateStats() {
+            const total = STATE.questions.length;
+            let correct = 0;
+            let wrong = 0;
+            let unanswered = 0;
+
+            STATE.questions.forEach(q => {
+                const choice = STATE.answers[q.id];
+                if (!choice) unanswered++;
+                else if (choice === q.displayCorrectId) correct++;
+                else wrong++;
+            });
+
+            const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+            const scale10 = total > 0 ? ((correct / total) * 10).toFixed(1) : "0.0";
+            return { total, correct, wrong, unanswered, accuracy, scale10 };
+        }
+
+        function showResults() {
+            switchView('result');
+            renderResultView();
+        }
+
+        function renderResultView() {
+            const stats = calculateStats();
+            const partText = (STATE.mode === 1 || STATE.mode === 2 || STATE.mode === 4) ? ` (Phần ${STATE.partIndex + 1})` : '';
+
+            document.getElementById('result-mode-name').textContent = (MODE_NAMES[STATE.mode] || '') + partText;
+            document.getElementById('res-score').textContent = `${stats.correct}/${stats.total}`;
+            document.getElementById('res-correct').textContent = stats.correct;
+            document.getElementById('res-wrong').textContent = stats.wrong;
+            document.getElementById('res-accuracy').textContent = `${stats.accuracy}%`;
+            document.getElementById('res-unanswered').textContent = stats.unanswered;
+            document.getElementById('res-scale10').textContent = `${stats.scale10} / 10`;
+
+            const tbody = document.getElementById('result-table-body');
+            tbody.innerHTML = '';
+
+            STATE.questions.forEach((q, idx) => {
+                const choice = STATE.answers[q.id];
+                const isCorrect = choice === q.displayCorrectId;
+                let statusHtml = '';
+                if (!choice) {
+                    statusHtml = '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">Chưa trả lời</span>';
+                } else if (isCorrect) {
+                    statusHtml = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">Đúng</span>';
+                } else {
+                    statusHtml = '<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-semibold">Sai</span>';
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-colors";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-bold text-slate-900">Câu ${idx + 1}</td>
+                    <td class="py-3 px-4 text-slate-600 text-xs">${q.topic}</td>
+                    <td class="py-3 px-4 font-semibold ${!choice ? 'text-slate-400' : (isCorrect ? 'text-emerald-600' : 'text-rose-600')}">${choice || '—'}</td>
+                    <td class="py-3 px-4 font-bold text-emerald-700">${q.displayCorrectId}</td>
+                    <td class="py-3 px-4">${statusHtml}</td>
+                    <td class="py-3 px-4 text-right">
+                        <button onclick="reviewQuestionAt(${idx})" class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs">Xem lại</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function reviewQuiz() {
+            STATE.currentIndex = 0;
+            switchView('quiz');
+            renderCurrentQuestion();
+        }
+
+        function reviewQuestionAt(idx) {
+            STATE.currentIndex = idx;
+            switchView('quiz');
+            renderCurrentQuestion();
+        }
+
+        /* =====================================================================
+         * 7. XỬ LÝ MODALS
+         * ===================================================================== */
+        let confirmCallback = null;
+        function showConfirmModal(title, body, onOk) {
+            document.getElementById('confirm-modal-title').textContent = title;
+            document.getElementById('confirm-modal-body').innerText = body;
+            confirmCallback = onOk;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirm-modal-ok').addEventListener('click', () => {
+            if (typeof confirmCallback === 'function') confirmCallback();
+            closeConfirmModal();
+        });
+
+        function openAnswerSheetModal() {
+            const grid = document.getElementById('sheet-modal-grid');
+            grid.innerHTML = '';
+            STATE.questions.forEach((q, idx) => {
+                const choice = STATE.answers[q.id];
+                const isCorrect = choice === q.displayCorrectId;
+                let cls = "p-2.5 rounded-xl border text-center cursor-pointer transition-transform hover:scale-105 ";
+                if (!choice) cls += "bg-amber-50 border-amber-200 text-amber-800";
+                else if (isCorrect) cls += "bg-emerald-50 border-emerald-200 text-emerald-800";
+                else cls += "bg-rose-50 border-rose-200 text-rose-800";
+
+                const card = document.createElement('div');
+                card.className = cls;
+                card.onclick = () => {
+                    closeAnswerSheetModal();
+                    jumpToQuestion(idx);
+                };
+                card.innerHTML = `
+                    <div class="text-xs font-bold">Câu ${idx + 1}</div>
+                    <div class="text-xs mt-1">Chọn: <strong>${choice || '-'}</strong> | Đ/A: <strong>${q.displayCorrectId}</strong></div>
+                `;
+                grid.appendChild(card);
+            });
+            const modal = document.getElementById('sheet-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAnswerSheetModal() {
+            const modal = document.getElementById('sheet-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openGuideModal() {
+            const modal = document.getElementById('guide-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGuideModal() {
+            const modal = document.getElementById('guide-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Khởi tạo giao diện ban đầu
+        window.addEventListener('DOMContentLoaded', () => {
+            const totalQ = QUESTION_BANK.length;
+            const totalParts = Math.ceil(totalQ / 45);
+            const remCount = totalQ - (totalParts - 1) * 45;
+            document.getElementById('total-bank-count').textContent = totalQ;
+            document.getElementById('total-parts-count').textContent = totalParts;
+
+            ['mode1-part3-btn', 'mode2-part3-btn', 'mode4-part3-btn'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) {
+                    if (totalParts >= 3) {
+                        btn.textContent = `Phần 3 (${remCount} câu còn lại)`;
+                    } else {
+                        btn.classList.add('hidden');
+                    }
+                }
+            });
+            switchView('home');
+        });
+    </script>
+</body>
+</html>
